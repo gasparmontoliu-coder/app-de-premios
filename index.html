@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Operació iPhone 16 Pro Max 🖤</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Diari personal de millora durant 30 dies.">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Operació 16">
+<link rel="apple-touch-icon" href="icona.png">
+<link rel="icon" href="icona.png">
+<style>
+:root{
+  --bg:#000;--card:#141416;--card2:#1f1f22;--line:#303034;--ink:#f5f5f7;--dim:#a1a1a8;--faint:#6e6e76;
+  --silver:#c9cad0;--accent:#fff;--on:#000;--r:24px;
+  --metal:linear-gradient(135deg,#fff,#b9bac2 55%,#e9e9ee);
+  --hatch:repeating-linear-gradient(135deg,#5b5b63 0 3px,#2a2a2e 3px 7px);
+}
+.paper{
+  --card:#fff;--card2:#f1f1f4;--line:#d9d9de;--ink:#111113;--dim:#55555d;--faint:#85858d;
+  --silver:#55555d;--accent:#111113;--on:#fff;--metal:linear-gradient(135deg,#111113,#3a3a40);
+  --hatch:repeating-linear-gradient(135deg,#8b8b93 0 3px,#dcdce1 3px 7px);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#000;color-scheme:dark;-webkit-text-size-adjust:100%;scroll-padding:90px 0 140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,56px);font-weight:700}
+h2{font-size:24px;font-weight:650}
+h3{font-size:18px;font-weight:600}
+svg{display:block}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.paper :focus-visible{outline-color:#111}
+.dim{color:var(--dim)}.small{font-size:14px;line-height:1.45}
+.num{font-variant-numeric:tabular-nums}
+
+/* Navegació */
+#top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));}
+/* El desenfocament va en un pseudoelement: posat a la capçalera, ancoraria aquí la barra inferior del mòbil. */
+#top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.78);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border-bottom:1px solid #1d1d20}
+#top>div{max-width:1120px;margin:auto;min-height:58px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-weight:650;color:inherit;text-decoration:none;white-space:nowrap;min-height:44px}
+.icon{width:44px;height:44px;border:0;border-radius:50%;background:var(--card2);display:grid;place-items:center;flex:none}
+nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:rgba(18,18,20,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:1px solid #29292d}
+nav a{flex:1;display:grid;justify-items:center;gap:3px;padding:6px 0;min-height:50px;font-size:11px;font-weight:500;color:#92929a;text-decoration:none;border-radius:14px;transition:color .2s,background .2s}
+nav a[aria-current]{color:#fff}
+@media(min-width:820px){
+  nav{position:static;background:none;border:0;padding:0;gap:2px;-webkit-backdrop-filter:none;backdrop-filter:none}
+  nav a{flex:none;padding:0 15px;min-height:44px;font-size:15px;align-content:center;border-radius:22px}
+  nav a svg{display:none}nav a[aria-current]{background:var(--card2)}
+}
+main{max-width:1120px;margin:auto;padding:28px max(20px,env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));outline:0}
+main>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(n+4){animation-delay:.14s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+
+/* Peces */
+.stack{display:grid;gap:16px}
+.card{background:var(--card);border-radius:var(--r);padding:clamp(20px,3vw,30px);display:grid;gap:18px;align-content:start}
+.two,.three{display:grid;gap:16px}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.head{display:grid;gap:8px;margin:12px 0 28px}
+.head p{color:var(--dim);max-width:62ch}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border:0;border-radius:25px;background:var(--card2);color:var(--ink);font-weight:600;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--metal);color:var(--on)}
+.btn.line{background:none;box-shadow:inset 0 0 0 1px #4a4a50}
+.link{border:0;background:none;padding:0;min-height:44px;color:var(--silver);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center}
+.big{font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.big small{font-size:18px;font-weight:500;color:var(--dim);letter-spacing:0}
+.bar{height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--metal);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1)}
+.note{background:var(--card2);border-radius:18px;padding:16px 18px;display:grid;gap:6px}
+.empty{color:var(--dim);padding:18px 0}
+.list{list-style:none;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.list li svg{margin-top:3px}
+
+/* Portada */
+.hero{display:grid;gap:30px;align-items:center;margin-bottom:16px}
+.hero>div:first-child{display:grid;gap:18px}
+.hero .sub{font-size:20px;color:var(--dim);line-height:1.4;max-width:26ch}
+.stage{position:relative;height:430px;overflow:hidden;border-radius:32px;background:radial-gradient(90% 70% at 50% 100%,#3b3c42,#17171a 55%,#0a0a0b)}
+.phone{position:absolute;top:34px;left:50%;width:262px;aspect-ratio:77.6/163;border-radius:46px;background:linear-gradient(100deg,#67686e,#232326 8%,#3a3b3f 50%,#1d1d20 92%,#7a7b82);padding:5px;box-shadow:0 30px 60px #000a}
+.phone.front{transform:translateX(-36%)}
+.phone.back{transform:translate(-88%,26px) rotate(-7deg);background:linear-gradient(150deg,#46474c,#232326 45%,#2f3034);box-shadow:inset 0 0 0 2px #595a61,0 20px 50px #000a}
+.cam{position:absolute;left:12px;top:12px;width:128px;height:128px;border-radius:36px;background:linear-gradient(140deg,#3b3c41,#242428);box-shadow:inset 0 0 0 1px #5c5d64,0 4px 12px #0008}
+.cam i{position:absolute;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#7d86a0 0 5%,#20222c 14%,#08080a 48%,#2b2c31 52% 60%,#0b0b0d 62%);box-shadow:0 0 0 2px #63646b}
+.cam b{position:absolute;right:18px;width:13px;height:13px;border-radius:50%;background:#d9d6cc}
+.screen{position:relative;height:100%;border-radius:41px;border:4px solid #000;overflow:hidden;background:#0b0b0d;color:#fff;text-align:center;padding:58px 18px 0}
+.screen>svg{position:absolute;inset:0;width:100%;height:100%}
+.screen>*:not(svg){position:relative}
+.isle{position:absolute!important;top:11px;left:50%;width:76px;height:22px;margin-left:-38px;border-radius:11px;background:#000}
+.screen p{font-size:14px;font-weight:500;color:#e2e2e7}
+.count{font-size:112px;line-height:1;font-weight:650;letter-spacing:-.055em;background:linear-gradient(#fff,#b3b4bc);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.055em}
+.widget{margin-top:22px;padding:13px 14px;border-radius:20px;background:rgba(70,71,78,.62);text-align:left;display:grid;gap:8px;font-size:14px;line-height:1.35}
+.widget .bar{height:7px;background:#0006}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.stage{height:500px}}
+@media(max-width:380px){.phone{width:230px}.count{font-size:96px}}
+.quote{font-size:clamp(23px,3.4vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.area{display:grid;gap:8px}
+
+/* Calendari */
+.mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.mini{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.2vw,12px)}
+.month>span{text-align:center;font-size:13px;color:var(--dim)}
+.day{position:relative;display:grid;place-items:center;align-content:center;gap:2px;aspect-ratio:1;min-height:44px;border:0;border-radius:clamp(12px,2vw,20px);padding:0;font-weight:650;text-decoration:none;color:var(--dim);background:none;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .15s}
+a.day:active{transform:scale(.94)}
+.day small{font-size:11px;font-weight:500;line-height:1.1}
+.month .day{font-size:clamp(17px,2.4vw,24px);line-height:1.1}
+.day.lock{opacity:.5}
+.day.ok{background:#4c4d54;color:#fff;box-shadow:none}
+.day.hard{background:var(--hatch);color:#fff;box-shadow:none;text-shadow:0 0 5px #000,0 0 5px #000}
+.day.good{background:var(--metal);color:#000;box-shadow:none}
+.day.now{outline:2px solid #fff;outline-offset:3px}
+.day.late{box-shadow:inset 0 0 0 1.5px #74747c;color:#fff}
+@media(min-width:760px){.month .day{aspect-ratio:1.25}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 1.5px #74747c}
+.sw.ok{background:#4c4d54;box-shadow:none}.sw.hard{background:var(--hatch);box-shadow:none}.sw.good{background:var(--metal);box-shadow:none}
+.paper .sw.ok{background:#a5a5ad}
+.entry{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;color:inherit;text-decoration:none;padding:12px 0;border-top:1px solid var(--line)}
+.entry .day{width:52px;aspect-ratio:1}
+.entry p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Formulari */
+.q{display:grid;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q legend{padding:0;margin-bottom:12px;font-weight:500;float:left;width:100%}
+.opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;flex:1 1 76px;display:flex}
+.opts label.wide{flex-basis:170px}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{flex:1;display:grid;place-items:center;text-align:center;min-height:48px;padding:8px 10px;border-radius:15px;background:var(--card2);font-weight:550;font-size:16px;line-height:1.2;transition:background .18s,color .18s}
+.opts input:checked+span{background:var(--accent);color:var(--on)}
+.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:620px){.rate{grid-template-columns:repeat(10,minmax(0,1fr))}.q.half{grid-template-columns:minmax(0,1fr) 330px;align-items:center;column-gap:24px}.q.half legend{margin:0}.q.half{display:flow-root}.q.half legend{width:calc(100% - 354px);min-height:48px;display:flex;align-items:center}.q.half .opts{clear:none;float:right;width:330px}}
+.missing legend{color:#fff}.missing legend::after{content:"Falta respondre";font-size:13px;font-weight:600;color:#000;background:var(--silver);border-radius:9px;padding:2px 9px;margin-left:10px;white-space:nowrap}
+textarea{display:block;width:100%;min-height:104px;resize:vertical;border:1px solid transparent;border-radius:16px;background:var(--card2);padding:14px 16px;line-height:1.45;outline-offset:0}
+textarea::placeholder{color:#8a8a92}
+.field{display:grid;gap:9px}.field label{font-weight:550}
+.savebar{position:sticky;z-index:10;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;justify-content:space-between;background:rgba(44,44,48,.94);border-radius:32px;padding:8px 8px 8px 22px;box-shadow:0 14px 40px #000a}
+@media(min-width:820px){.savebar{bottom:20px}}
+.savebar p{font-size:15px;line-height:1.25}
+.ans{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.ans:first-child{border:0}.ans b{flex:none;max-width:45%;text-align:right;font-weight:600}
+.said{white-space:pre-wrap;overflow-wrap:anywhere}
+blockquote{margin:0;font-size:18px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+
+/* Pregunta a pregunta */
+.wiz section,.wiz .q,.wiz .hint{display:none}
+.wiz section.on{display:grid;min-height:min(430px,52vh);align-content:center}.wiz #s-text.on{align-content:start}
+.wiz .q.on,.wiz #s-end .q{display:grid;border:0;padding:0}.wiz #s-end .q+.q{margin-top:26px}
+.wiz .q{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:619px){.wiz section.on{min-height:0}}
+.wiz .hint.on{display:block;padding:16px 0 0!important}
+.wiz section.on h2{font-size:16px;color:var(--dim);font-weight:500}
+.wiz .q legend{width:100%!important;min-height:0!important;display:block!important;font-size:clamp(25px,4vw,34px);font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:0 0 14px!important}
+.wiz #s-end legend{font-size:20px}
+.wiz .q .opts{float:none!important;width:auto!important}
+.wiz .q.on .opts span{min-height:64px;font-size:18px}
+.savebar .btn{padding-inline:20px}.savebar p{flex:1}.wiz .savebar p{text-align:center}.wiz .savebar{padding-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;border:0;border-radius:22px;padding:8px 16px;background:var(--card2);font-size:15px}
+input[type=text]{width:100%;min-height:50px;border:0;border-radius:15px;background:var(--card2);padding:10px 16px}
+h1{overflow-wrap:anywhere}
+.prize{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.prize:first-child{border:0}.prize .day{width:52px}
+
+/* Gràfiques */
+.chart{position:relative}.chart svg{width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--dim);font-size:13px}
+.tip{position:absolute;pointer-events:none;background:#f5f5f7;color:#000;border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
+.seg{display:flex;gap:2px;height:36px}.seg i{border-radius:5px;background:var(--card2)}
+.seg i.y{background:var(--accent)}.seg i.m{background:#83848c}.seg i.n{background:var(--hatch)}
+.sw.y{background:var(--accent);box-shadow:none}.sw.m{background:#83848c;box-shadow:none}.sw.n{background:var(--hatch);box-shadow:none}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+.cols div{display:grid;gap:6px;text-align:center;font-size:14px}
+.cols .col{height:150px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.cols .col i{width:min(52px,70%);border-radius:7px 7px 0 0;background:var(--metal);min-height:2px}
+.cmp{display:grid;gap:18px}
+.cmp>div{display:grid;gap:9px;break-inside:avoid}
+.track{position:relative;height:16px;margin:0 8px}
+.track::before{content:"";position:absolute;inset:7px -8px;border-radius:1px;background:var(--line)}
+.track i{position:absolute;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%}
+.track .a{background:var(--card);border:3px solid var(--faint)}.track .b{background:var(--accent);box-shadow:0 0 0 2px var(--card)}
+.track u{position:absolute;top:6px;height:4px;background:var(--faint)}
+.dotA,.dotB{width:14px;height:14px;border-radius:50%;border:3px solid var(--faint)}.dotB{border:0;background:var(--accent)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--silver);text-decoration:underline;text-underline-offset:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
+
+/* Informe */
+.paper{background:var(--card);color:var(--ink);color-scheme:light}
+article.paper{border-radius:var(--r);padding:clamp(24px,6vw,64px);display:grid;gap:42px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper section{display:grid;gap:18px}
+.paper h1{font-size:clamp(32px,5vw,46px)}
+.paper .two>div{display:grid;gap:12px;align-content:start}
+.paper .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:20px 16px;border-block:1px solid var(--line);padding:20px 0}
+.paper .figs dd{font-size:32px;font-weight:700;letter-spacing:-.03em}.paper .figs dt{font-size:14px;color:var(--dim)}
+.paper .figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.pday{display:grid;gap:6px;background:var(--card2);border-radius:16px;padding:16px;break-inside:avoid}
+
+/* Diàlegs i avisos */
+dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 60px);overflow:auto;border:0;border-radius:28px;background:#1a1a1d;color:var(--ink);padding:26px}
+dialog::backdrop{background:#000b}
+dialog>div{display:grid;gap:20px}
+dialog section{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px}
+input[type=date]{-webkit-appearance:none;appearance:none;width:100%;min-height:50px;border:0;border-radius:15px;background:var(--card2);padding:10px 16px;color-scheme:dark;text-align:left}
+input[type=checkbox]{width:24px;height:24px;accent-color:#fff;flex:none;margin:0}
+.check{display:flex;gap:12px;align-items:center;min-height:44px}
+#toast{position:fixed;z-index:50;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#f5f5f7;color:#000;border-radius:22px;padding:12px 20px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:calc(100vw - 40px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#warn{background:#f5f5f7;color:#000;padding:12px 20px;text-align:center;font-weight:600}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff}#top,nav,#toast,#warn,.noprint,dialog{display:none!important}
+  main{padding:0;max-width:none}main>*{animation:none}
+  article.paper{padding:0;border-radius:0;gap:30px}
+  h2,h3{break-after:avoid}.paper section:not(.long){break-inside:avoid}.list li{break-inside:avoid}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div id="warn" role="alert" hidden></div>
+<header id="top"><div>
+  <a class="brand" href="#inici" aria-label="Operació, inici"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0b0d" stroke="#d5d6dc" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 15.4 2.8 12 2.8 8.7a4.9 4.9 0 0 1 9.2-2.4 4.9 4.9 0 0 1 9.2 2.4c0 3.3-2.2 6.7-9.2 11.8z"/></svg>Operació</a>
+  <nav aria-label="Seccions" id="nav"></nav>
+  <button class="icon" id="gear" aria-label="Configuració i còpia de seguretat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Còpia de seguretat">
+<noscript>Aquesta aplicació necessita JavaScript.</noscript>
+<script>
+{
+'use strict';
+/* ───────── CONTINGUT ───────── */
+const TOTAL = 30, KEY = 'operacio16.v1';
+// inv: respondre "Sí" vol dir que l'aspecte ha costat. na: opció per quan la situació no s'ha donat.
+const GROUPS = [
+  {id:'control', name:'Control emocional', qs:[
+    {id:'q1', t:'M’he enfadat avui?', yn:1, hint:'Enfadar-se és normal. El que importa és què en fas després.'},
+    {id:'q2', t:'He sabut controlar la meva reacció?', a:'Controlar la meva reacció', tip:'Quan notis que t’enfades, digues «necessito cinc minuts», canvia d’habitació i torna quan puguis parlar tranquil·lament.'},
+    {id:'q3', t:'He contestat malament als meus pares?', a:'No contestar malament', inv:1, tip:'Abans de respondre, respira a poc a poc una vegada. Si ja has contestat malament, torna-hi i digues-ho d’una altra manera: això també compta.'},
+    {id:'q4', t:'He discutit per coses petites?', a:'No discutir per coses petites', inv:1, tip:'Pregunta’t: «Demà encara m’importarà?». Si la resposta és no, prova de deixar-ho passar.'},
+    {id:'q5', t:'He sabut acceptar un NO?', a:'Acceptar un NO', na:'Avui no n’hi ha hagut cap', tip:'Davant d’un NO, prova de dir «d’acord» i demanar el motiu més tard, quan estigueu tots tranquils.'}]},
+  {id:'resp', name:'Responsabilitat', qs:[
+    {id:'q6', t:'He fet les coses que em tocaven?', a:'Fer les coses que em toquen', tip:'Tria la tasca que et fa més mandra i fes-la primer. La resta del dia pesa menys.'},
+    {id:'q7', t:'He ajudat a casa sense que m’ho demanessin?', a:'Ajudar sense que m’ho demanin', tip:'Tria una cosa petita i sempre a la mateixa hora, com parar o desparar la taula. Així no depens de recordar-te’n.'},
+    {id:'q8', t:'He complert les meves responsabilitats?', a:'Complir les meves responsabilitats', tip:'Escriu avui les tres coses que tens pendents per demà i ratlla-les quan les facis.'},
+    {id:'q9', t:'He respectat els horaris?', a:'Respectar els horaris', tip:'Posa una alarma deu minuts abans de l’hora, no a l’hora justa.'}]},
+  {id:'conv', name:'Convivència', qs:[
+    {id:'q10', t:'He parlat amb respecte?', a:'Parlar amb respecte', tip:'Fixa’t en el to, no només en les paraules. Baixar el volum sovint ja canvia la conversa.'},
+    {id:'q11', t:'He escoltat els meus pares?', a:'Escoltar els meus pares', tip:'Deixa’ls acabar i repeteix amb les teves paraules el que has entès abans de donar la teva opinió.'},
+    {id:'q12', t:'He reconegut els meus errors quan m’he equivocat?', a:'Reconèixer els meus errors', na:'Avui no m’he equivocat', tip:'Prova una frase curta i sense excuses: «M’he equivocat. Ho sento. La pròxima vegada faré…».'}]}
+];
+const QS = GROUPS.flatMap(g => g.qs), ASP = QS.filter(q => q.a), QID = Object.fromEntries(QS.map(q => [q.id, q]));
+const TEXTS = [
+  ['be','Què he fet especialment bé avui?','Encara que sigui una cosa petita.'],
+  ['fallat','En què he fallat?','Sense càstig: només per entendre-ho.'],
+  ['enfadat','Hi ha hagut algun moment en què m’he enfadat? Què ha passat?','Què ha passat just abans? Què has sentit?'],
+  ['reaccio','Com podria haver reaccionat millor?','Què faries si poguessis tornar a aquell moment?'],
+  ['orgull','De què estic orgullós avui?','El que tu sents, no el que diran els altres.'],
+  ['dema','Què vull millorar demà?','Una sola cosa concreta. Demà te la recordaré.']
+];
+const KINDS = {ok:'Completat', hard:'Dia difícil', good:'Dia especialment bo'};
+const QUOTES = [
+  'No cal ser perfecte. Cal començar i ser sincer.','El que facis quan ningú et mira també diu qui ets.',
+  'Una pausa de cinc segons pot salvar tota una tarda.','La confiança es construeix amb coses petites, repetides.',
+  'Enfadar-se és humà. Triar què fas amb l’enfadament és teu.','Demanar perdó no et fa petit. Et fa creïble.',
+  'Una setmana comença a semblar un hàbit.','Escoltar no vol dir donar la raó. Vol dir donar valor.',
+  'Avui no has de guanyar cap discussió.','Fes-ho abans que t’ho demanin i mira què passa.',
+  'Un mal moment no fa un mal dia.','La responsabilitat és complir quan ja no en tens ganes.',
+  'Parla com t’agradaria que et parlessin.','Un NO d’avui no és un NO a tu.',
+  'Ets a mig camí. Mira enrere un moment: tot això ja ho has fet.','Si ahir va costar, avui tornes a començar.',
+  'Ser fort també és saber callar a temps.','El teu esforç es nota més del que et sembla.',
+  'No et comparis amb ningú. Compara’t amb el teu dia 1.','Dir la veritat d’un error ja és mitja solució.',
+  'Tres setmanes. Això ja no és casualitat, és constància.','La calma s’entrena, com qualsevol altra cosa.',
+  'Ajudar a casa és una manera de dir «us estimo».','Pensa en la persona que vols ser i fes una cosa que ella faria.',
+  'Els dies difícils són els que més t’ensenyen.','El respecte es dona primer i després torna.',
+  'No ho facis pel premi. Fes-ho perquè ja ets capaç de fer-ho.','Queda poc. Acaba tal com t’agradaria recordar-ho.',
+  'Allò que has après aquest mes és teu per sempre.','Avui no s’acaba res: a partir d’ara, continues sense comptador.'
+];
+
+// Premis: el gran, i petits premis en arribar a 7, 14 i 21 dies escrits. Depenen d'escriure, mai de respondre «bé».
+const PRIZE = 'iPhone 16 Pro Max', MARKS = [7, 14, 21];
+const BIG = [PRIZE, 'Consola', 'Bicicleta', 'Auriculars', 'Viatge'], SMALL = ['Triar el sopar', 'Nit de pel·lícula', 'Una sortida en família', 'Convidar un amic a casa', 'Triar la música del cotxe'];
+
+/* ───────── DADES ───────── */
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const blank = () => ({q:{}, t:{}, rating:null, kind:null});
+const isDate = s => { if (!/^\d{4}-\d\d-\d\d$/.test(s || '')) return false; return iso(toDate(s)) === s; };
+const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => iso(new Date());
+const shift = (s, n) => { const d = toDate(s); d.setDate(d.getDate() + n); return iso(d); };
+
+const cleanEntry = e => {
+  const o = blank(); if (!e || typeof e !== 'object') return o;
+  for (const q of QS) { const v = e.q?.[q.id]; if ((q.yn ? 'sn' : q.na ? 'smnx' : 'smn').includes(v) && v?.length === 1) o.q[q.id] = v; }
+  if (o.q.q1 !== 's') delete o.q.q2;
+  for (const [k] of TEXTS) if (typeof e.t?.[k] === 'string' && e.t[k].trim()) o.t[k] = e.t[k];
+  if (Number.isInteger(e.rating) && e.rating >= 1 && e.rating <= 10) o.rating = e.rating;
+  if (Object.hasOwn(KINDS, e.kind ?? '')) o.kind = e.kind;
+  for (const k of ['created', 'updated']) if (typeof e[k] === 'string' && !isNaN(Date.parse(e[k]))) o[k] = e[k];
+  return o;
+};
+const missing = e => [...QS.filter(q => (q.id !== 'q2' || e.q.q1 === 's') && !e.q[q.id]).map(q => q.id), ...(e.rating ? [] : ['rating']), ...(e.kind ? [] : ['kind'])];
+const cleanState = s => {
+  const o = {v:1, start:null, entries:{}, drafts:{}, finalNote:'', texts:true, backup:0, long:false, prize:PRIZE, marks:{}, given:{}};
+  if (!s || typeof s !== 'object') return o;
+  if (isDate(s.start)) o.start = s.start;
+  for (let n = 1; n <= TOTAL; n++) {
+    if (s.entries?.[n]) { const e = cleanEntry(s.entries[n]); if (!missing(e).length) o.entries[n] = e; else o.drafts[n] = e; }
+    if (s.drafts?.[n]) o.drafts[n] = cleanEntry(s.drafts[n]);
+  }
+  if (typeof s.finalNote === 'string') o.finalNote = s.finalNote;
+  o.texts = s.texts !== false; o.long = s.long === true;
+  if (typeof s.prize === 'string' && s.prize.trim()) o.prize = s.prize.trim().slice(0, 40);
+  for (const m of MARKS) { if (typeof s.marks?.[m] === 'string' && s.marks[m].trim()) o.marks[m] = s.marks[m].trim().slice(0, 80); if (s.given?.[m] === true) o.given[m] = true; }
+  o.backup = Number.isInteger(s.backup) ? s.backup : 0;
+  return o;
+};
+const warn = m => { $('#warn').textContent = m; $('#warn').hidden = !m; };
+const load = () => {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); return cleanState(raw ? JSON.parse(raw) : null); }
+  catch (err) {
+    if (raw) { try { localStorage.setItem(KEY + '.malmes', raw); } catch {} warn('No he pogut llegir les dades guardades. Si tens una còpia de seguretat, recupera-la des de la configuració.'); }
+    else warn('Aquest navegador no deixa guardar dades. Comprova que no estiguis en navegació privada.');
+    return cleanState(null);
+  }
+};
+let S = load();
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); warn(''); return true; }
+  catch { warn('No s’han pogut guardar els canvis. Comprova que no estiguis en navegació privada i que quedi espai.'); return false; }
+};
+
+/* ───────── CÀLCULS: tot surt de les respostes ───────── */
+const dayNow = () => S.start ? Math.round((toDate(today()) - toDate(S.start)) / 864e5) + 1 : 0;
+const dateOf = n => shift(S.start, n - 1);
+const fmt = (s, o) => toDate(s).toLocaleDateString('ca-ES', o);
+const longDate = n => fmt(dateOf(n), {weekday:'long', day:'numeric', month:'long'});
+const done = () => Object.keys(S.entries).map(Number).sort((a, b) => a - b).map(n => ({n, ...S.entries[n]}));
+const val = (e, id) => { const v = e.q[id]; if (!v || v === 'x') return null; const x = {s:1, m:.5, n:0}[v]; return QID[id].inv ? 1 - x : x; };
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const score = (es, ids) => { const v = es.flatMap(e => ids.map(i => val(e, i)).filter(x => x !== null)); return {v:mean(v), n:v.length}; };
+const ids = g => g.qs.filter(q => q.a).map(q => q.id), ALL = ASP.map(q => q.id), RESP = ids(GROUPS[1]);
+const pc = v => v === null ? '—' : Math.round(v * 100) + '\u00a0%';
+const dec = v => v === null ? '—' : v.toLocaleString('ca-ES', {maximumFractionDigits:1});
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const anger = es => { const a = es.filter(e => e.q.q1 === 's'), c = k => a.filter(e => e.q.q2 === k).length; return {n:a.length, y:c('s'), m:c('m'), no:c('n')}; };
+const isFinal = () => dayNow() > TOTAL || (dayNow() === TOTAL && !!S.entries[TOTAL]);
+// Dos períodes per comparar. Al final: dies 1-7 i 24-30. Abans: primers i últims registres, sense repetir-ne cap.
+const periods = fin => {
+  const d = done();
+  if (fin) return {a:d.filter(e => e.n <= 7), b:d.filter(e => e.n >= 24), la:'Primera setmana', lb:'Última setmana', min:2};
+  const k = Math.min(7, Math.floor(d.length / 2));
+  return {a:d.slice(0, k), b:k ? d.slice(-k) : [], la:k === 1 ? 'Primer registre' : `Primers ${k} registres`, lb:k === 1 ? 'Últim registre' : `Últims ${k} registres`, min:2};
+};
+const compare = p => ASP.map(q => { const a = score(p.a, [q.id]), b = score(p.b, [q.id]); return {q, a:a.v, b:b.v, ok:a.n >= p.min && b.n >= p.min, d:(b.v ?? 0) - (a.v ?? 0)}; }).filter(x => x.ok);
+const improved = p => compare(p).filter(x => x.d >= .1).sort((x, y) => y.d - x.d);
+const worsened = p => compare(p).filter(x => x.d <= -.1).sort((x, y) => x.d - y.d);
+const hardOnes = es => ASP.map(q => ({q, ...score(es, [q.id])})).filter(x => x.n >= 2 && x.v < .75).sort((x, y) => x.v - y.v);
+
+/* ───────── PECES VISUALS ───────── */
+const I = (d, w = 22) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  inici:'<path d="M4 11l8-7 8 7v9h-5.500v-5.500h-5V20H4z"/>', dia:'<path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/>',
+  calendari:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>', estadistiques:'<path d="M5 20v-7M12 20V5M19 20V10"/>',
+  informe:'<path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/>', check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>', eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', star:'<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>'
+};
+const TABS = [['inici','Inici'],['dia','El meu dia'],['calendari','Calendari'],['estadistiques','Estadístiques'],['informe','El meu informe']];
+$('#nav').innerHTML = TABS.map(([id, t]) => `<a href="#${id}" data-tab="${id}">${I(ICON[id])}${t === 'El meu informe' ? 'Informe' : t}</a>`).join('');
+const bar = (v, label) => `<div class="bar" role="img" aria-label="${label}"><i style="width:${v * 100}%"></i></div>`;
+const stateOf = n => S.entries[n]?.kind || 'pend';
+const LEG = [['pend','Pendent'],['ok','Completat'],['hard','Dia difícil'],['good','Dia especialment bo']];
+const legend = () => { const c = {pend:0, ok:0, hard:0, good:0}; for (let n = 1; n <= TOTAL; n++) c[stateOf(n)]++;
+  return `<div class="legend">${LEG.map(([k, t]) => `<span><i class="sw ${k}"></i>${t}: ${c[k]}</span>`).join('')}</div>`; };
+const dayCell = (n, sub) => {
+  const st = stateOf(n), now = dayNow(), lock = n > now && st === 'pend';
+  const label = `Dia ${n}, ${longDate(n)}. ${lock ? 'Encara no ha arribat' : st === 'pend' ? 'Pendent' : KINDS[st]}`;
+  const cls = `day ${st} ${lock ? 'lock' : st === 'pend' && n < now ? 'late' : ''} ${n === now ? 'now' : ''}`;
+  const inner = n + (sub ? `<small>${fmt(dateOf(n), {day:'numeric', month:'numeric'})}</small>` : '');
+  return lock ? `<span class="${cls}" role="img" aria-label="${label}">${inner}</span>` : `<a class="${cls}" href="#dia-${n}" aria-label="${label}">${inner}</a>`;
+};
+const cells = sub => Array.from({length:TOTAL}, (_, i) => dayCell(i + 1, sub)).join('');
+const cmpRows = (rows, p) => `<div class="legend"><span><i class="dotA"></i>${p.la}</span><span><i class="dotB"></i>${p.lb}</span></div><div class="cmp">${rows.map(r => {
+  const l = Math.min(r.a, r.b) * 100, w = Math.abs(r.b - r.a) * 100;
+  return `<div><div class="row"><span>${r.name}</span><span class="num dim">${pc(r.a)} → <b style="color:var(--ink)">${pc(r.b)}</b></span></div><div class="track" aria-hidden="true"><u style="left:${l}%;width:${w}%"></u><i class="a" style="left:${r.a * 100}%"></i><i class="b" style="left:${r.b * 100}%"></i></div></div>`; }).join('')}</div>`;
+const areaRows = p => GROUPS.map(g => ({name:g.name, a:score(p.a, ids(g)).v, b:score(p.b, ids(g)).v})).filter(r => r.a !== null && r.b !== null);
+
+/* Gràfica de valoracions */
+const observers = [];
+const drawRatings = (box, paper) => {
+  const es = done(), H = 230, L = 30, T = 14, B = 30;
+  const draw = () => {
+    const W = Math.max(box.clientWidth, 260), x = n => L + 8 + (n - 1) * (W - L - 18) / 29, y = v => T + (10 - v) * (H - T - B) / 9;
+    let path = '', prev = null; es.forEach(e => { path += (prev === e.n - 1 ? 'L' : 'M') + x(e.n).toFixed(1) + ' ' + y(e.rating).toFixed(1); prev = e.n; });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Valoració de cada dia, de l’1 al 10. Les dades són a la taula de sota.">
+      ${[1, 4, 7, 10].map(v => `<path d="M${L} ${y(v)}H${W}" stroke="var(--line)"/><text x="${L - 9}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+      ${[1, 10, 20, 30].map(n => `<text x="${x(n)}" y="${H - 6}" text-anchor="${n === 30 ? 'end' : n === 1 ? 'start' : 'middle'}">Dia ${n}</text>`).join('')}
+      <path d="${path}" fill="none" stroke="var(--silver)" stroke-width="2" stroke-linejoin="round"/>
+      ${es.map(e => `<circle cx="${x(e.n)}" cy="${y(e.rating)}" r="4.500" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>`).join('')}</svg><div class="tip" hidden></div>`;
+    if (paper || !es.length) return;
+    const tip = box.querySelector('.tip'), svg = box.querySelector('svg');
+    svg.onpointermove = svg.onpointerdown = ev => {
+      const px = ev.clientX - svg.getBoundingClientRect().left, e = es.reduce((a, b) => Math.abs(x(b.n) - px) < Math.abs(x(a.n) - px) ? b : a);
+      tip.hidden = false; tip.textContent = `Dia ${e.n}: ${e.rating} de 10`;
+      tip.style.left = Math.min(Math.max(x(e.n), 60), W - 60) + 'px'; tip.style.top = (y(e.rating) - 10) + 'px';
+    };
+    svg.onpointerleave = () => tip.hidden = true;
+  };
+  let w = 0; const ro = new ResizeObserver(() => { if (box.clientWidth && box.clientWidth !== w && !matchMedia('print').matches) { w = box.clientWidth; draw(); } });
+  draw(); ro.observe(box); observers.push(ro);
+};
+
+/* ───────── PANTALLES ───────── */
+const phone = (label, big, small, widget) => `<div class="stage" aria-hidden="true"><div class="phone back"><div class="cam"><i style="left:12px;top:12px"></i><i style="left:12px;bottom:12px"></i><i style="right:8px;top:39px"></i><b style="top:14px"></b><b style="bottom:14px;background:#111"></b></div></div>
+  <div class="phone front"><div class="screen"><svg viewBox="0 0 250 540" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5d5e66"/><stop offset="1" stop-color="#101012"/></linearGradient><linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#33343a"/><stop offset="1" stop-color="#060607"/></linearGradient></defs><rect width="250" height="540" fill="#0c0c0e"/><path d="M-20 330C60 190 190 250 270 90V560H-20z" fill="url(#g1)"/><path d="M-20 400C90 270 180 350 270 200V560H-20z" fill="url(#g2)"/><path d="M-20 330C60 190 190 250 270 90M-20 400C90 270 180 350 270 200" fill="none" stroke="#aeb0ba" stroke-width="1.200"/></svg>
+  <span class="isle"></span><p>${label}</p><div class="count num">${big}</div><p>${small}</p><div class="widget">${widget}</div></div></div></div>`;
+
+const title = (v = S.prize) => esc(('Operació ' + (v.trim() || PRIZE)).toLocaleUpperCase('ca'));
+const chips = (list, act) => `<div class="chips">${list.map(x => `<button type="button" data-act="${act}">${x}</button>`).join('')}</div>`;
+const prizeField = () => `<div class="field"><label for="prize">Quin és el meu premi gran?</label><input type="text" id="prize" maxlength="40" value="${esc(S.prize)}" autocomplete="off" required>${chips(BIG, 'big')}</div>`;
+const prizesCard = () => {
+  const n = done().length;
+  return `<section class="card"><div class="row"><h2>Els meus premis</h2><button class="link" data-act="prizes">${Object.keys(S.marks).length ? 'Canvia’ls' : 'Tria’ls'}</button></div><div>${MARKS.map(m => { const ok = n >= m, t = S.marks[m];
+    return `<div class="prize"><span class="day ${ok ? 'good' : ''}" aria-hidden="true">${m}</span><div><b>${t ? esc(t) : '<span class="dim">Per decidir a casa</span>'}</b><p class="dim small">${ok ? (S.given[m] ? 'Aconseguit i rebut' : 'Aconseguit') : `Falten ${plural(m - n, 'dia escrit', 'dies escrits')}`}</p></div>${ok && t ? `<label class="check small"><input type="checkbox" data-given="${m}"${S.given[m] ? ' checked' : ''}>Rebut</label>` : ''}</div>`; }).join('')}
+    <div class="prize"><span class="day" aria-hidden="true">30</span><div><b>${esc(S.prize)}</b><p class="dim small">Ho parlem en família amb l’informe a la mà</p></div></div></div>
+    <p class="dim small">Els premis petits s’aconsegueixen escrivint, no per respondre «bé». Així puc ser sincer també els dies difícils.</p></section>`;
+};
+
+const vWelcome = () => `<section class="hero"><div><h1 id="title">${title()}</h1><p class="sub">30 dies per demostrar-me de què soc capaç.</p>
+  <p class="dim">Un diari per entendre els meus dies, també els difícils. Cinc minuts cada vespre, amb sinceritat.</p>
+  <form id="startform" class="stack" style="max-width:420px">${prizeField()}<div class="field"><label for="start">Quin serà el meu dia 1?</label><input type="date" id="start" value="${today()}" required></div><button class="btn main">Començo</button></form>
+  <button class="link" data-act="import" style="justify-self:start">Ja tinc una còpia de seguretat</button></div>
+  ${phone('El meu repte', '30', 'dies per davant', 'Cada dia que escric, em conec una mica més.')}</section>
+  <section class="three">${[['Tot és meu','El que escric només es guarda en aquest dispositiu. Ningú més ho pot llegir si jo no ho ensenyo.'],['Sense càstigs','Un dia difícil no resta res. Serveix per veure què ha passat i què puc provar demà.'],['Sense trampes','Les gràfiques surten només de les meves respostes. Si no hi ha dades, ho diran.']].map(([h, p]) => `<div class="card" style="gap:8px"><h3>${h}</h3><p class="dim">${p}</p></div>`).join('')}</section>`;
+
+const vHome = () => {
+  const now = dayNow(), d = done(), n = d.length, e = S.entries[now], p = periods(false), g = score(d, ALL).v;
+  const pre = now < 1, post = now > TOTAL, quote = QUOTES[Math.min(Math.max(now, 1), TOTAL) - 1];
+  const lateN = Array.from({length:Math.min(Math.max(now - 1, 0), TOTAL)}, (_, i) => i + 1).filter(i => !S.entries[i]);
+  const cta = pre ? '' : post || (now === TOTAL && e) ? `<a class="btn main" href="#informe">Obre el meu informe</a>`
+    : e ? `<a class="btn main" href="#dia-${now}">Rellegeix el dia d’avui</a>` : `<a class="btn main" href="#dia-${now}">${S.drafts[now] ? 'Continua el dia d’avui' : 'Escriu el dia d’avui'}</a>`;
+  const status = pre ? `Comences ${longDate(1)}. ${plural(1 - now, 'dia', 'dies')} per preparar-te.` : post ? 'Els 30 dies ja han passat. Ara toca mirar el camí i parlar-ne.' : e ? 'El dia d’avui ja està registrat.' : 'Encara no has escrit el dia d’avui.';
+  return `<section class="hero"><div><h1 id="title">${title()}</h1><p class="sub">30 dies per demostrar-me de què soc capaç.</p><p>${status}</p><div class="btns">${cta}</div></div>
+   ${phone(pre ? 'Comença aviat' : post ? 'Repte acabat' : fmt(today(), {weekday:'long', day:'numeric', month:'long'}), pre ? '0' : Math.min(now, TOTAL), pre ? 'encara no he començat' : 'dies dels 30', `<b>${plural(n, 'dia registrat', 'dies registrats')}</b>${bar(n / TOTAL, '')}`)}</section>
+  <div class="stack">
+  <section class="card" style="gap:12px"><p class="dim">${pre || post ? 'Una frase per a tu' : 'La frase del dia ' + now}</p><p class="quote">${quote}</p></section>
+  <div class="two">
+   <section class="card"><h2>Els 30 dies</h2><p class="big num">${n} <small>de 30 dies completats</small></p>${bar(n / TOTAL, `${n} de 30 dies completats`)}
+    <p class="dim">${pre ? 'El comptador començarà a córrer el dia 1.' : post ? 'El termini s’ha acabat.' : `Avui és el dia ${now}. ${now === TOTAL ? 'És l’últim.' : `En queden ${TOTAL - now} després d’avui.`}`}${lateN.length ? ` ${lateN.length === 1 ? 'Tens el dia ' + lateN[0] + ' pendent' : 'Tens ' + lateN.length + ' dies pendents'}; si te’n recordes bé, encara el${lateN.length === 1 ? '' : 's'} pots escriure des del calendari.` : ''}</p></section>
+   <section class="card"><h2>El meu progrés global</h2>${n ? `<p class="big num">${pc(g)} <small>de respostes favorables</small></p>${GROUPS.map(gr => { const v = score(d, ids(gr)).v; return v === null ? '' : `<div class="area"><div class="row"><span>${gr.name}</span><b class="num">${pc(v)}</b></div>${bar(v, gr.name + ' ' + pc(v))}</div>`; }).join('')}<p class="dim small">Sobre ${plural(n, 'dia registrat', 'dies registrats')}. No és una nota: indica on em va bé i on em costa.</p>` : '<p class="empty">Apareixerà quan hagis registrat el primer dia.</p>'}</section>
+  </div>
+  ${prizesCard()}
+  <section class="card"><div class="row"><h2>El meu calendari</h2><a class="link" href="#calendari">Obre’l sencer</a></div><div class="mini">${cells()}</div>${legend()}</section>
+  ${n - S.backup >= 5 ? `<section class="card"><h3>Guarda una còpia de seguretat</h3><p class="dim">Tens ${plural(n - S.backup, 'dia', 'dies')} sense copiar. Si s’esborren les dades del navegador, la còpia és l’única manera de recuperar-les.</p><div class="btns"><button class="btn" data-act="backup">Fes una còpia ara</button></div></section>` : ''}
+  </div>`;
+};
+
+const radio = (name, v, label, cur, wide) => `<label${wide ? ' class="wide"' : ''}><input type="radio" name="${name}" value="${v}"${String(cur) === String(v) ? ' checked' : ''}><span>${label}</span></label>`;
+const MAIN = ['be', 'dema'];
+const vForm = n => {
+  const saved = S.entries[n], f = S.drafts[n] || saved || blank(), wiz = !saved && !S.long, prev = S.entries[n - 1]?.t.dema, late = n < dayNow();
+  const area = xs => xs.map(([k, t, ph]) => `<div class="field"><label for="t-${k}">${t}</label><textarea id="t-${k}" name="${k}" placeholder="${ph}">${esc(f.t[k])}</textarea></div>`).join('');
+  return `<div class="head"><h1>${n === dayNow() ? 'El meu dia' : 'Dia ' + n}</h1><p>Dia ${n} de 30, ${longDate(n)}. ${saved ? 'Estàs editant una entrada que ja comptava; no es comptarà dues vegades.' : late ? 'Respon només si recordes bé com va anar.' : 'Respon el que ha passat de veritat, no el que hauria d’haver passat.'}</p></div>
+  <form id="day" class="stack${wiz ? ' wiz' : ''}" data-n="${n}" novalidate>
+  ${prev ? `<section class="card" id="s-prev" style="gap:8px;min-height:0"><p class="dim">El dia abans vaig escriure que volia millorar això:</p><blockquote>${esc(prev)}</blockquote></section>` : ''}
+  ${GROUPS.map(g => `<section class="card" style="gap:0"><h2 style="margin-bottom:20px">${g.name}</h2>${g.qs.map(q => `<fieldset class="q${q.na ? '' : ' half'}" id="f-${q.id}"${q.id === 'q2' && f.q.q1 !== 's' ? ' hidden' : ''}><legend>${q.t}</legend><div class="opts">${radio(q.id, 's', 'Sí', f.q[q.id])}${q.yn ? '' : radio(q.id, 'm', q.inv ? 'Una mica' : 'A mitges', f.q[q.id])}${radio(q.id, 'n', 'No', f.q[q.id])}${q.na ? radio(q.id, 'x', q.na, f.q[q.id], 1) : ''}</div></fieldset>${q.hint ? `<p class="dim small hint" style="padding-bottom:18px">${q.hint}</p>` : ''}`).join('')}</section>`).join('')}
+  <section class="card" id="s-text" style="gap:24px"><div style="display:grid;gap:6px"><h2>Reflexió personal</h2><p class="dim">No cal omplir-ho tot. Una frase sincera val més que mitja pàgina.</p></div>
+   ${wiz ? area(TEXTS.filter(t => MAIN.includes(t[0]))) + `<details id="more"><summary>Vull explicar més coses</summary><div class="stack" style="gap:24px;padding-top:14px">${area(TEXTS.filter(t => !MAIN.includes(t[0])))}</div></details>` : area(TEXTS)}</section>
+  <section class="card" id="s-end" style="gap:0"><h2 style="margin-bottom:20px">Com ha anat el dia?</h2>
+   <fieldset class="q" id="f-rating"><legend>La meva valoració, de l’1 al 10</legend><div class="opts rate">${Array.from({length:10}, (_, i) => radio('rating', i + 1, i + 1, f.rating)).join('')}</div></fieldset>
+   <fieldset class="q" id="f-kind"><legend>Com el vull recordar al calendari?</legend><div class="opts">${radio('kind', 'ok', 'Un dia normal', f.kind, 1)}${radio('kind', 'hard', 'Un dia difícil', f.kind, 1)}${radio('kind', 'good', 'Un dia especialment bo', f.kind, 1)}</div></fieldset></section>
+  ${saved ? `<div><button type="button" class="link" data-act="discard" data-n="${n}">Deixa-ho com estava</button></div>` : ''}
+  <div class="savebar">${wiz ? '<button type="button" class="btn" id="back" data-act="back">Enrere</button>' : ''}<p id="left" class="num" aria-live="polite"></p>${wiz ? '<button type="button" class="btn main" id="next" data-act="next">Següent</button>' : ''}<button class="btn main" id="ok">${saved ? 'Desa els canvis' : 'Desa el dia'}</button></div>
+  ${saved ? '' : `<button type="button" class="link" data-act="mode" style="justify-self:center">${wiz ? 'Prefereixo veure-ho tot en una pàgina' : 'Prefereixo anar pregunta a pregunta'}</button>`}</form>`;
+};
+const readForm = form => {
+  const d = new FormData(form), e = blank();
+  QS.forEach(q => { if (d.get(q.id)) e.q[q.id] = d.get(q.id); }); TEXTS.forEach(([k]) => e.t[k] = d.get(k) || '');
+  e.rating = Number(d.get('rating')) || null; e.kind = d.get('kind'); return cleanEntry(e);
+};
+// Pregunta a pregunta: és el mateix formulari, mostrant només un pas
+let step = 0, at;
+const steps = f => [...QS.filter(q => q.id !== 'q2' || f.q.q1 === 's').map(q => q.id), 'text', 'end'];
+const show = (i, focus) => {
+  clearTimeout(at); const form = $('#day'), f = readForm(form), st = steps(f); step = Math.min(Math.max(i, 0), st.length - 1);
+  const id = st[step], q = $('#f-' + id), sec = q ? q.closest('section') : $('#s-' + id);
+  form.querySelectorAll('.on').forEach(x => x.classList.remove('on')); sec.classList.add('on');
+  if (q) { q.classList.add('on'); if (q.nextElementSibling?.matches('.hint')) q.nextElementSibling.classList.add('on'); }
+  if (!step) $('#s-prev')?.classList.add('on');
+  if (id === 'text') $('#more').open = f.q.q1 === 's' || TEXTS.some(([k]) => !MAIN.includes(k) && f.t[k]);
+  $('#back').style.visibility = step ? '' : 'hidden'; $('#next').hidden = id === 'end'; $('#ok').hidden = id !== 'end';
+  left(form);
+  if (focus) { scrollTo(0, 0); (q ? q.querySelector('input:checked') || q.querySelector('input') : sec.querySelector('textarea,input')).focus({preventScroll:true}); if (id === 'text') document.activeElement.blur(); }
+};
+const next = () => { const f = readForm($('#day')), id = steps(f)[step]; if (QID[id] && !f.q[id]) return toast('Tria una resposta per continuar'); show(step + 1, true); };
+const left = form => { if (form.matches('.wiz')) { $('#left').textContent = `${step + 1} de ${steps(readForm(form)).length}`; return; } const m = missing(readForm(form)).length; $('#left').textContent = m ? (m === 1 ? 'Falta 1 resposta' : `Falten ${m} respostes`) : 'Tot respost'; };
+
+const reading = (n, e) => {
+  const good = ASP.filter(q => val(e, q.id) === 1), low = ASP.filter(q => { const v = val(e, q.id); return v !== null && v < 1; }).sort((a, b) => val(e, a.id) - val(e, b.id));
+  const lead = e.kind === 'hard' ? 'Ha estat un dia difícil i, tot i així, t’has assegut a mirar-lo. Un dia així no esborra els altres.' : e.kind === 'good' ? 'Un dia especialment bo. Fixa’t en què l’ha fet possible: t’hi podràs agafar quan costi més.' : 'Un dia més escrit amb sinceritat. Això ja és ser responsable.';
+  const ang = e.q.q1 === 's' ? (e.q.q2 === 's' ? 'T’has enfadat i has sabut controlar la reacció. És exactament el que estàs entrenant.' : e.q.q2 === 'm' ? 'T’has enfadat i has controlat la reacció a mitges. La part que sí que has aturat també compta.' : 'T’has enfadat i la reacció se t’ha escapat. Pensa en el moment just abans: és allà on la pròxima vegada pots parar.') : '';
+  const run = [n, n - 1, n - 2].every(i => S.entries[i]?.kind === 'hard');
+  return `<section class="card"><h2>Llegir el meu dia</h2><p>${lead}</p>${ang ? `<p>${ang}</p>` : ''}
+   ${good.length ? `<div><h3 style="margin-bottom:12px">Avui m’ha anat bé</h3><ul class="list">${good.map(q => `<li>${I(ICON.check, 20)}<span>${q.a}</span></li>`).join('')}</ul></div>` : ''}
+   ${low.length ? `<div><h3 style="margin-bottom:12px">Per provar demà</h3><ul class="list">${low.slice(0, 2).map(q => `<li>${I(ICON.arrow, 20)}<span><b>${q.a}.</b> ${q.tip}</span></li>`).join('')}</ul></div>` : ''}
+   ${run ? '<div class="note"><b>Portes tres dies difícils seguits.</b><p>No ho has de portar tot sol. Explica com et sents al pare, a la mare o a algú de confiança, encara que no sàpigues ben bé què dir.</p></div>' : ''}</section>`;
+};
+const word = (q, v) => v === 'x' ? 'No ha calgut' : {s:'Sí', m:q.inv ? 'Una mica' : 'A mitges', n:'No'}[v];
+const vRead = n => {
+  const e = S.entries[n], stamp = e.updated || e.created;
+  return `<div class="head"><h1>Dia ${n}</h1><p>${longDate(n)}</p></div><div class="stack">
+  <div class="two"><section class="card"><div class="row"><p class="big num">${e.rating} <small>de 10</small></p><span class="legend"><span><i class="sw ${e.kind}"></i>${KINDS[e.kind]}</span></span></div>
+   <div class="btns"><a class="btn main" href="#edita-${n}">${S.drafts[n] ? 'Continua editant' : 'Edita aquest dia'}</a>${n > 1 && (S.entries[n - 1] || n - 1 <= dayNow()) ? `<a class="btn" href="#dia-${n - 1}">Dia ${n - 1}</a>` : ''}${n < TOTAL && (S.entries[n + 1] || n + 1 <= dayNow()) ? `<a class="btn" href="#dia-${n + 1}">Dia ${n + 1}</a>` : ''}</div>
+   ${S.drafts[n] ? '<p class="dim small">Hi ha canvis a mitges que encara no has desat.</p>' : ''}${stamp ? `<p class="dim small">Desat el ${new Date(stamp).toLocaleString('ca-ES', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'})}</p>` : ''}</section>
+  ${reading(n, e)}</div>
+  <section class="card" style="gap:26px"><h2>El que vaig escriure</h2>${TEXTS.some(([k]) => e.t[k]) ? TEXTS.filter(([k]) => e.t[k]).map(([k, t]) => `<div style="display:grid;gap:6px"><h3 class="dim" style="font-size:16px">${t}</h3><p class="said">${esc(e.t[k])}</p></div>`).join('') : '<p class="dim">Aquest dia no vaig escriure cap reflexió. La puc afegir editant el dia.</p>'}</section>
+  <div class="three">${GROUPS.map(g => `<section class="card" style="gap:8px"><h3 style="margin-bottom:6px">${g.name}</h3><div>${g.qs.filter(q => e.q[q.id]).map(q => `<div class="ans"><span>${q.t}</span><b>${word(q, e.q[q.id])}</b></div>`).join('')}</div></section>`).join('')}</div></div>`;
+};
+const vLocked = n => `<div class="head"><h1>Dia ${n}</h1><p>${longDate(n)}. Aquest dia encara no ha arribat. El podràs escriure quan toqui.</p></div><a class="btn" href="#calendari">Torna al calendari</a>`;
+
+const vCalendar = () => {
+  const first = (toDate(S.start).getDay() + 6) % 7, d = done().reverse();
+  return `<div class="head"><h1>Calendari</h1><p>Del ${fmt(dateOf(1), {day:'numeric', month:'long'})} al ${fmt(dateOf(TOTAL), {day:'numeric', month:'long'})}. Toca un dia per llegir-lo, escriure’l o corregir-lo.</p></div><div class="stack">
+  <section class="card"><div class="month">${['dl.','dt.','dc.','dj.','dv.','ds.','dg.'].map(x => `<span>${x}</span>`).join('')}${first ? `<i style="grid-column:span ${first}"></i>` : ''}${cells(1)}</div>${legend()}</section>
+  <section class="card" style="gap:4px"><h2 style="margin-bottom:14px">Dies escrits</h2>${d.length ? d.map(e => `<a class="entry" href="#dia-${e.n}"><span class="day ${e.kind}" aria-hidden="true">${e.n}</span><span><b>${longDate(e.n)}</b><p class="dim">${esc(e.t.orgull || e.t.be || e.t.dema || e.t.fallat || KINDS[e.kind])}</p></span><b class="num">${e.rating}<span class="dim">/10</span></b></a>`).join('') : '<p class="empty">Quan desis el primer dia, el trobaràs aquí.</p>'}</section></div>`;
+};
+
+const WEEKS = [[1,7],[8,14],[15,21],[22,28],[29,30]];
+const angerBar = a => `<div class="seg" role="img" aria-label="Controlats ${a.y}, a mitges ${a.m}, no controlats ${a.no}">${[['y',a.y],['m',a.m],['n',a.no]].filter(x => x[1]).map(([k, v]) => `<i class="${k}" style="flex:${v}"></i>`).join('')}</div><div class="legend"><span><i class="sw y"></i>Controlats: ${a.y}</span><span><i class="sw m"></i>A mitges: ${a.m}</span><span><i class="sw n"></i>No controlats: ${a.no}</span></div>`;
+const vStats = () => {
+  const d = done(), n = d.length, now = Math.min(Math.max(dayNow(), 0), TOTAL);
+  const head = `<div class="head"><h1>Estadístiques</h1><p>Tot surt de les teves respostes.${n && n < 4 ? ' Amb tan pocs dies encara no es pot parlar d’evolució.' : ''}</p></div>`;
+  if (!n) return head + `<section class="card"><h2>Encara no hi ha res per mostrar</h2><p class="dim">Les gràfiques apareixeran quan desis el primer dia.</p>${now ? `<div class="btns"><a class="btn main" href="#dia-${now}">Escriu el dia d’avui</a></div>` : ''}</section>`;
+  const a = anger(d), p = periods(false), up = n >= 4 ? improved(p).slice(0, 4) : [], low = hardOnes(d.slice(-7)).slice(0, 4), past = d.filter(e => e.n <= now).length;
+  return head + `<div class="stack"><div class="three">
+   <section class="card" style="gap:10px"><h3>Dies completats</h3><p class="big num">${pc(n / TOTAL)}</p><p class="dim">${n} dels 30.${now > 1 ? ` Dels ${now} que ja han arribat, n’has escrit ${past}.` : ''}</p></section>
+   <section class="card" style="gap:10px"><h3>Valoració mitjana</h3><p class="big num">${dec(mean(d.map(e => e.rating)))} <small>de 10</small></p><p class="dim">La més alta, ${Math.max(...d.map(e => e.rating))}. La més baixa, ${Math.min(...d.map(e => e.rating))}.</p></section>
+   <section class="card" style="gap:10px"><h3>Enfadaments controlats</h3><p class="big num">${a.y} <small>de ${a.n}</small></p><p class="dim">${a.n ? 'Dies en què t’has enfadat i has controlat la reacció.' : 'No has registrat cap enfadament.'}</p></section></div>
+  <section class="card"><h2>Com he valorat cada dia</h2><div class="chart" id="ratings"></div><details><summary>Mostra les dades en una taula</summary><table><thead><tr><th>Dia</th><th>Valoració</th><th>Estat</th></tr></thead><tbody>${d.map(e => `<tr><td>${e.n}</td><td>${e.rating}</td><td>${KINDS[e.kind]}</td></tr>`).join('')}</tbody></table></details></section>
+  <div class="two"><section class="card"><h2>Quan m’enfado</h2>${a.n ? `<p class="dim">M’he enfadat ${plural(a.n, 'dia', 'dies')} de ${n}. Així ha anat la reacció:</p>${angerBar(a)}` : '<p class="dim">Cap enfadament registrat fins ara.</p>'}</section>
+   <section class="card"><h2>Les meves responsabilitats</h2><div class="cols">${WEEKS.map(([x, y], i) => { const w = d.filter(e => e.n >= x && e.n <= y), s = score(w, RESP); return `<div><b class="num">${pc(s.v)}</b><div class="col">${s.v === null ? '' : `<i style="height:${s.v * 100}%"></i>`}</div><span class="dim">${x}–${y}</span></div>`; }).join('')}</div><p class="dim small">Respostes favorables per setmanes, segons els dies del repte.</p></section></div>
+  <div class="two"><section class="card"><h2>El que més he millorat</h2>${n < 4 ? '<p class="dim">Cal tenir almenys quatre dies escrits per comparar.</p>' : up.length ? cmpRows(up.map(x => ({name:x.q.a, a:x.a, b:x.b})), p) : '<p class="dim">De moment cap aspecte ha pujat prou per dir que ha millorat. Mantenir-se també costa.</p>'}</section>
+   <section class="card"><h2>El que encara em costa</h2>${n < 2 ? '<p class="dim">Cal tenir almenys dos dies escrits.</p>' : low.length ? `<p class="dim">Segons els últims ${Math.min(7, n)} dies escrits.</p>${low.map(x => `<div class="area"><div class="row"><span>${x.q.a}</span><b class="num">${pc(x.v)}</b></div>${bar(x.v, x.q.a)}</div>`).join('')}<div class="note"><b>Per on començar</b><p>${low[0].q.tip}</p></div>` : '<p class="dim">Cap aspecte destaca com a especialment difícil en els últims dies.</p>'}</section></div>
+  <details class="card"><summary>Com es calculen aquests percentatges?</summary><p class="dim">Cada resposta favorable compta 1, «a mitges» o «una mica» compta la meitat i la desfavorable compta 0. A les preguntes sobre contestar malament i discutir, la resposta favorable és «No». Haver-se enfadat no resta mai, i les situacions que no s’han donat no es compten. Per veure què ha millorat, es comparen els primers dies escrits amb els últims (fins a set), i es considera millora una pujada d’almenys 10 punts.</p></details></div>`;
+};
+
+const reportHTML = () => {
+  const d = done(), fin = isFinal(), p = periods(fin), a = anger(d), aa = anger(p.a), ab = anger(p.b), T = S.texts;
+  const enough = p.a.length >= 2 && p.b.length >= 2, up = improved(p), down = worsened(p), low = hardOnes(p.b.length >= 2 ? p.b : d.slice(-7));
+  const ra = mean(p.a.map(e => e.rating)), rb = mean(p.b.map(e => e.rating)), ga = score(p.a, ALL).v, gb = score(p.b, ALL).v;
+  const best = [...d].sort((x, y) => y.rating - x.rating || (y.kind === 'good') - (x.kind === 'good')).slice(0, 3);
+  const marked = d.filter(e => e.kind === 'hard'), hard = marked.sort((x, y) => x.rating - y.rating).slice(0, 3);
+  const quote = (es, k) => { if (!T) return ''; const e = es.find(e => e.t[k]); return e ? `<blockquote>«${esc(e.t[k])}»</blockquote><p class="dim small">Dia ${e.n}. ${TEXTS.find(t => t[0] === k)[1]}</p>` : ''; };
+  const side = (es, r, an, q) => es.length ? `<p>Vaig valorar els dies amb un <b>${dec(r)}</b> de mitjana. ${an.n ? `Em vaig enfadar ${plural(an.n, 'dia', 'dies')} i ${an.y === 0 ? 'cap vegada no vaig controlar del tot la reacció' : `en ${an.y} vaig controlar la reacció`}.` : 'No vaig registrar cap enfadament.'}</p>${q}` : '<p class="dim">No hi ha cap dia escrit en aquest període.</p>';
+  const pday = (e, k) => `<div class="pday"><div class="row"><b>Dia ${e.n}, ${fmt(dateOf(e.n), {day:'numeric', month:'long'})}</b><b class="num">${e.rating}/10</b></div>${T && k.map(x => e.t[x]).find(Boolean) ? `<p class="said">${esc(k.map(x => e.t[x]).find(Boolean))}</p>` : `<p class="dim">${KINDS[e.kind]}</p>`}</div>`;
+  const names = xs => { const s = xs.map(x => x.q.a.toLowerCase().replace(/un no$/, 'un NO')); return s.length > 1 ? s.slice(0, -1).join(', ') + ' i ' + s.at(-1) : s[0]; };
+  const g = gb - ga;
+  const concl = [
+    `He escrit ${d.length} dels 30 dies${d.length === TOTAL ? ', tots' : ''}.`,
+    enough ? (g >= .05 ? `En conjunt, les meves respostes són més favorables al final (${pc(gb)}) que al principi (${pc(ga)}).` : g <= -.05 ? `En conjunt, les meves respostes són menys favorables al final (${pc(gb)}) que al principi (${pc(ga)}). L’últim tram m’ha costat més, i val la pena parlar de per què.` : `En conjunt, les meves respostes s’han mantingut semblants: ${pc(ga)} al principi i ${pc(gb)} al final.`) : 'No hi ha prou dies escrits al principi i al final per parlar d’evolució.',
+    a.n ? `M’he enfadat ${plural(a.n, 'dia', 'dies')} i en ${a.y} he aconseguit controlar la reacció${a.m ? `; en ${a.m} més, a mitges` : ''}.` : 'No he registrat cap enfadament.',
+    enough && up.length ? `On més he avançat és en això: ${names(up.slice(0, 3))}.` : '', low.length ? `El que encara he de treballar més és això: ${names(low.slice(0, 3))}.` : ''].filter(Boolean).join(' ');
+  return `<article class="paper" id="paper"><header class="stack"><h1>${fin ? 'El meu informe de 30 dies' : 'El meu informe, fins avui'}</h1><p class="dim">Operació ${esc(S.prize)}. Del ${fmt(dateOf(1), {day:'numeric', month:'long'})} al ${fmt(fin ? dateOf(TOTAL) : today(), {day:'numeric', month:'long', year:'numeric'})}.${fin ? '' : ' És provisional: encara queden dies.'}</p>
+   <dl class="figs">${[['Dies escrits', d.length + '/30'],['Valoració mitjana', dec(mean(d.map(e => e.rating)))],['Enfadaments controlats', a.n ? `${a.y} de ${a.n}` : 'Cap'],['Dies especialment bons', d.filter(e => e.kind === 'good').length],['Dies difícils', marked.length]].map(([t, v]) => `<div><dt>${t}</dt><dd class="num">${v}</dd></div>`).join('')}</dl></header>
+  <section class="two"><div><h2>Com vaig començar</h2>${side(p.a, ra, aa, quote(p.a, 'dema') || quote(p.a, 'fallat'))}</div><div><h2>${fin ? 'Com he acabat' : 'Com estic ara'}</h2>${side(p.b, rb, ab, quote([...p.b].reverse(), 'orgull') || quote([...p.b].reverse(), 'be'))}</div></section>
+  <section><h2>Les meves valoracions, dia a dia</h2><div class="chart" id="ratings"></div></section>
+  <section><h2>${fin ? 'La primera setmana i l’última' : 'El principi i ara'}</h2>${enough ? cmpRows([...areaRows(p), {name:'Tot plegat', a:ga, b:gb}], p) + `<p class="dim small">Percentatge de respostes favorables. ${fin ? `Primera setmana: ${plural(p.a.length, 'dia escrit', 'dies escrits')} (dies 1 a 7). Última: ${p.b.length} (dies 24 a 30).` : ''}</p>` : '<p class="dim">Calen almenys dos dies escrits a cada període per poder comparar.</p>'}</section>
+  <section class="two long"><div><h2>Els canvis que he aconseguit</h2>${enough && up.length ? `<ul class="list">${up.map(x => `<li>${I(ICON.check, 20)}<span>${x.q.a}: del ${pc(x.a)} al ${pc(x.b)}</span></li>`).join('')}</ul>` : `<p class="dim">${enough ? 'Cap aspecte ha pujat 10 punts o més entre els dos períodes.' : 'Encara no es pot comparar.'}</p>`}</div>
+   <div><h2>El que encara he de treballar</h2>${low.length || down.length ? `<ul class="list">${low.map(x => `<li>${I(ICON.arrow, 20)}<span>${x.q.a}: ${pc(x.v)} ${fin ? 'al final' : 'últimament'}</span></li>`).join('')}${enough ? down.filter(x => !low.some(l => l.q === x.q)).map(x => `<li>${I(ICON.arrow, 20)}<span>${x.q.a}: ha baixat del ${pc(x.a)} al ${pc(x.b)}</span></li>`).join('') : ''}</ul>` : '<p class="dim">Cap aspecte queda per sota del 75 % en els últims dies.</p>'}</div></section>
+  <section class="two"><div><h2>Els meus millors dies</h2>${best.map(e => pday(e, ['be', 'orgull'])).join('')}</div><div><h2>Els meus dies més difícils</h2>${hard.length ? hard.map(e => pday(e, ['enfadat', 'fallat'])).join('') : '<p class="dim">No he marcat cap dia com a difícil.</p>'}</div></section>
+  <section><h2>Conclusió</h2><p style="font-size:20px;line-height:1.5">${concl}</p>${S.finalNote.trim() ? `<h3>En les meves paraules</h3><p class="said">${esc(S.finalNote)}</p>` : ''}</section>
+  <section style="break-inside:avoid"><h2>Per parlar-ne en família</h2><ul class="list">${['Quin canvi heu notat vosaltres que jo no he escrit?', 'En quin moment d’aquest mes us ha costat més conviure amb mi?', 'Què podem fer entre tots perquè els enfadaments acabin millor?', 'Què vull mantenir quan ja no tingui el comptador?'].map(t => `<li>${I(ICON.arrow, 20)}<span>${t}</span></li>`).join('')}</ul><p class="dim small">Aquest informe es basa només en les meves pròpies respostes. Mostra com he viscut aquests dies; no decideix res per nosaltres.</p></section></article>`;
+};
+const vReport = () => {
+  const n = done().length, fin = isFinal();
+  if (!n) return `<div class="head"><h1>El meu informe</h1><p>L’informe es va omplint amb els dies que escrius. ${fin ? 'No hi ha cap dia escrit.' : 'Quan arribis al dia 30 el tindràs complet per ensenyar-lo a casa.'}</p></div><section class="card"><p class="dim">Encara no hi ha cap dia escrit.</p><div class="btns"><a class="btn main" href="#dia">Ves a El meu dia</a></div></section>`;
+  return `<div class="head noprint"><h1>El meu informe</h1><p>${fin ? 'Els 30 dies ja hi són. Llegeix-lo primer tu sol i després ensenya’l a casa.' : `Ja en pots veure una versió provisional. La definitiva arribarà ${longDate(TOTAL)}.`}</p></div>
+  <div class="stack"><section class="card noprint"><div class="field"><label for="final">Les meves paraules</label><textarea id="final" placeholder="Què he après de mi? Què vull dir als meus pares?">${esc(S.finalNote)}</textarea><p class="dim small">Apareixerà a la conclusió de l’informe.</p></div>
+   <label class="check"><input type="checkbox" id="texts"${S.texts ? ' checked' : ''}><span>Inclou-hi fragments del que he escrit cada dia</span></label>
+   <div class="btns"><button class="btn main" data-act="print">Imprimeix o desa en PDF</button><button class="btn" data-act="share">Comparteix l’informe</button></div></section>${reportHTML()}</div>`;
+};
+
+/* ───────── NAVEGACIÓ ───────── */
+let lastDay = today();
+const render = (keep) => {
+  observers.splice(0).forEach(o => o.disconnect());
+  const h = location.hash.slice(1), m = h.match(/^(dia|edita)-(\d+)$/), now = dayNow();
+  let view, tab = h;
+  if (!S.start) { view = vWelcome(); tab = 'inici'; }
+  else if (h === 'dia' || m) {
+    const n = m ? Math.min(Math.max(+m[2], 1), TOTAL) : Math.min(Math.max(now, 1), TOTAL); tab = 'dia';
+    view = S.entries[n] && m?.[1] !== 'edita' ? vRead(n) : n > now && !S.entries[n] ? vLocked(n) : vForm(n);
+  } else if (h === 'calendari') view = vCalendar(); else if (h === 'estadistiques') view = vStats(); else if (h === 'informe') view = vReport();
+  else { view = vHome(); tab = 'inici'; }
+  app.innerHTML = view; document.title = `Operació ${S.prize} 🖤`; $('#nav').hidden = !S.start;
+  document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const r = $('#ratings'); if (r) drawRatings(r, !!r.closest('.paper'));
+  const df = $('#day');
+  if (df?.matches('.wiz')) { const f = readForm(df), st = steps(f), i = st.findIndex(id => QID[id] && !f.q[id]); show(i < 0 ? st.length - 2 : i); } else if (df) left(df);
+  if (!keep) { scrollTo(0, 0); app.focus({preventScroll:true}); }
+};
+const go = h => location.hash === '#' + h ? render() : location.hash = h;
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200); };
+
+/* ───────── ACCIONS ───────── */
+const dlg = $('#dlg');
+const ask = (title, text, yes) => new Promise(res => {
+  dlg.innerHTML = `<div><h2>${title}</h2><p class="dim">${text}</p><div class="btns"><button class="btn main" value="1">${yes}</button><button class="btn" value="0">Cancel·la</button></div></div>`;
+  let ok = false; dlg.onclick = e => { const b = e.target.closest('button'); if (b) { ok = b.value === '1'; dlg.close(); } };
+  dlg.onclose = () => { dlg.onclick = dlg.onclose = null; res(ok); }; if (!dlg.open) dlg.showModal();
+});
+const settings = () => {
+  dlg.onclose = null;
+  dlg.innerHTML = `<div><div class="row"><h2>Configuració</h2><button class="icon" data-act="close" aria-label="Tanca">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+  ${S.start ? '<section><h3>Premis</h3><div><button class="btn" data-act="prizes">Canvia els premis</button></div></section>' : ''}
+  ${S.start ? `<section><h3><label for="newstart">El meu dia 1</label></h3><input type="date" id="newstart" value="${S.start}"><button class="btn" data-act="setstart">Canvia la data</button></section>` : ''}
+  <section><h3>Còpia de seguretat</h3><p class="dim">Les dades només són en aquest dispositiu. Desa una còpia de tant en tant a Fitxers o a iCloud Drive.</p><div class="btns">${S.start ? '<button class="btn main" data-act="backup">Fes una còpia</button>' : ''}<button class="btn" data-act="import">Recupera una còpia</button></div></section>
+  ${S.start ? '<section><h3>Tornar a començar</h3><p class="dim">Esborra tots els dies escrits. No es pot desfer.</p><div><button class="btn line" data-act="reset">Esborra-ho tot</button></div></section>' : ''}</div>`;
+  if (!dlg.open) dlg.showModal();
+};
+// A l'iPad s'obre el menú de compartir; a l'ordinador es descarrega. Retorna false si l'usuari cancel·la.
+const deliver = async (name, type, text) => {
+  const f = new File([text], name, {type});
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[f]})) {
+    try { await navigator.share({files:[f], title:name}); return true; } catch (e) { if (e.name === 'AbortError') return false; }
+  }
+  const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); return true;
+};
+const ACT = {
+  next, back: () => show(step - 1, true),
+  mode: () => { dirty = true; flush(); S.long = !S.long; save(); render(); },
+  big: b => { $('#prize').value = b.textContent; if ($('#startform')) $('#title').innerHTML = title(b.textContent); },
+  small: b => { const i = [...dlg.querySelectorAll('[data-mark]')].find(x => !x.value.trim()); if (i) i.value = b.textContent; else toast('Esborra’n un per posar-hi aquest'); },
+  prizes: () => {
+    dlg.onclose = null;
+    dlg.innerHTML = `<div><div class="row"><h2>Els meus premis</h2><button class="icon" data-act="close" aria-label="Tanca">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>${prizeField()}
+     <section><h3>Premis petits pel camí</h3><p class="dim">Decidiu-los junts a casa. No cal que costin diners.</p>${MARKS.map(m => `<div class="field"><label for="m${m}">Quan hagi escrit ${m} dies</label><input type="text" id="m${m}" data-mark="${m}" maxlength="80" autocomplete="off" value="${esc(S.marks[m])}"></div>`).join('')}${chips(SMALL, 'small')}</section>
+     <button class="btn main" data-act="saveprizes">Desa els premis</button></div>`;
+    if (!dlg.open) dlg.showModal();
+  },
+  saveprizes: () => {
+    S.prize = $('#prize').value.trim().slice(0, 40) || PRIZE;
+    dlg.querySelectorAll('[data-mark]').forEach(i => { const m = i.dataset.mark, v = i.value.trim(); if (v !== (S.marks[m] || '')) delete S.given[m]; if (v) S.marks[m] = v; else delete S.marks[m]; });
+    if (save()) toast('Premis desats'); dlg.close(); if (!$('#day')) render(true);
+  },
+  close: () => dlg.close(),
+  import: () => $('#file').click(),
+  backup: async () => {
+    flush(); const n = done().length;
+    if (await deliver(`operacio-copia-${today()}.json`, 'application/json', JSON.stringify({...S, backup:n}, null, 2))) { S.backup = n; save(); dlg.close(); if (!$('#day')) render(true); toast('Còpia preparada'); }
+  },
+  setstart: () => {
+    const v = $('#newstart').value, max = Math.max(0, ...Object.keys(S.entries), ...Object.keys(S.drafts));
+    if (!isDate(v)) return toast('Tria una data vàlida');
+    if (max && shift(v, max - 1) > today()) return toast(`No pot ser tan tard: ja has escrit el dia ${max}`);
+    S.start = v; save(); dlg.close(); render(); toast('Data canviada');
+  },
+  reset: async () => { if (await ask('Vols esborrar-ho tot?', `Perdràs ${plural(done().length, 'dia escrit', 'dies escrits')} per sempre. Si no n’estàs segur, fes primer una còpia de seguretat.`, 'Sí, esborra-ho tot')) { clearTimeout(ft); dirty = false; S = cleanState(null); save(); go('inici'); toast('Tot esborrat'); } },
+  discard: b => { clearTimeout(ft); dirty = false; delete S.drafts[b.dataset.n]; save(); go('dia-' + b.dataset.n); },
+  print: () => { document.activeElement?.blur(); print(); },
+  share: async () => {
+    const paper = $('#paper').cloneNode(true); paper.querySelectorAll('.tip').forEach(x => x.remove());
+    const html = `<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El meu informe</title><style>${document.querySelector('style').textContent}</style></head><body style="background:#fff"><main style="max-width:900px;padding:0">${paper.outerHTML}</main></body></html>`;
+    if (await deliver(`el-meu-informe-${today()}.html`, 'text/html', html)) toast('Informe preparat');
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](b); });
+$('#gear').onclick = settings;
+
+// Desat automàtic de l'esborrany mentre s'escriu
+let ft, dirty = false;
+const flush = () => { clearTimeout(ft); const f = $('#day'); if (!f || !dirty) return; dirty = false; S.drafts[f.dataset.n] = readForm(f); save(); };
+app.addEventListener('input', e => {
+  const f = e.target.closest('#day');
+  if (f) {
+    if (e.target.name === 'q1') { const no = e.target.value !== 's'; $('#f-q2').hidden = no; if (no) f.querySelectorAll('[name=q2]').forEach(r => r.checked = false); }
+    e.target.closest('.q')?.classList.remove('missing'); left(f); dirty = true; clearTimeout(ft); ft = setTimeout(flush, 350);
+  }
+  if (e.target.id === 'prize') $('#title').innerHTML = title(e.target.value);
+  if (e.target.id === 'final') { S.finalNote = e.target.value; save(); }
+});
+app.addEventListener('change', e => {
+  const g = e.target.dataset.given; if (g) { S.given[g] = e.target.checked; save(); render(true); }
+  if (e.target.id === 'texts') S.texts = e.target.checked, save();
+  if (e.target.id === 'texts' || e.target.id === 'final') { observers.splice(0).forEach(o => o.disconnect()); $('#paper').outerHTML = reportHTML(); drawRatings($('#ratings'), true); }
+});
+// En tocar una resposta passa sola a la següent (amb teclat no, perquè les fletxes canvien la resposta)
+app.addEventListener('click', e => { if (e.detail && QID[e.target.name] && e.target.closest('.wiz')) { clearTimeout(at); at = setTimeout(() => $('#day.wiz') && next(), 280); } });
+app.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  if (f.id === 'startform') { const v = $('#start').value; if (!isDate(v)) return toast('Tria una data vàlida'); S.start = v; S.prize = $('#prize').value.trim().slice(0, 40) || PRIZE; save(); navigator.storage?.persist?.().catch(() => {}); return go('inici'); }
+  if (f.id !== 'day') return;
+  if (f.matches('.wiz') && steps(readForm(f))[step] !== 'end') return next();
+  const n = +f.dataset.n, x = readForm(f), m = missing(x);
+  f.querySelectorAll('.missing').forEach(q => q.classList.remove('missing'));
+  if (m.length) { m.forEach(id => $('#f-' + id).classList.add('missing')); const q = $('#f-' + m[0]); q.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); q.querySelector('input').focus({preventScroll:true}); return toast(m.length === 1 ? 'Et falta 1 resposta' : `Et falten ${m.length} respostes`); }
+  const stamp = new Date().toISOString(), old = S.entries[n];
+  S.entries[n] = {...x, created:old?.created || stamp, ...(old ? {updated:stamp} : {})}; delete S.drafts[n]; clearTimeout(ft); dirty = false;
+  if (save()) { go('dia-' + n); toast(old ? 'Canvis desats' : MARKS.includes(done().length) ? `${done().length} dies escrits! ${S.marks[done().length] ? 'Premi aconseguit: ' + S.marks[done().length] : 'Has arribat a un premi'}` : `Dia ${n} desat`); }
+});
+$('#file').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  let s; try { const o = JSON.parse(await file.text()); s = cleanState(o); if (o.v !== 1 || !s.start) throw 0; } catch { return toast('Aquest fitxer no és una còpia vàlida'); }
+  const n = Object.keys(s.entries).length;
+  if (S.start && !await ask('Vols recuperar aquesta còpia?', `Conté ${plural(n, 'dia escrit', 'dies escrits')} i substituirà els ${done().length} que tens ara.`, 'Recupera-la')) return;
+  clearTimeout(ft); dirty = false; S = s; save(); if (dlg.open) dlg.close(); go('inici'); toast('Còpia recuperada');
+};
+addEventListener('hashchange', () => { flush(); render(); });
+addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else if (today() !== lastDay) { lastDay = today(); if (!$('#day')) render(true); } });
+addEventListener('storage', e => { if (e.key === KEY) { clearTimeout(ft); dirty = false; S = load(); render(true); } });
+render();
+if (location.protocol !== 'file:') navigator.serviceWorker?.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
