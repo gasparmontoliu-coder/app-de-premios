@@ -831,7 +831,17 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { flu
 document.addEventListener('visibilitychange', () => { if (!document.hidden && today() !== lastDay) { lastDay = today(); if (!$('#day')) render(true); } });
 addEventListener('storage', e => { if (e.key === KEY) { clearTimeout(ft); dirty = false; S = load(); render(true); } });
 render(); lock();
-if (location.protocol !== 'file:') navigator.serviceWorker?.register('sw.js').catch(() => {});
+if (location.protocol !== 'file:' && navigator.serviceWorker) {
+  // Versió nova baixada: es recarrega sola, excepte si s'està escrivint o hi ha un diàleg obert
+  navigator.serviceWorker.onmessage = e => {
+    if (e.data !== 'versio-nova' || $('#day') || $('#startform') || dlg.open || $('#pin')?.value) return;
+    // Com a molt una vegada per minut, per si el servidor alterna un moment entre la versió vella i la nova
+    try { if (Date.now() - (sessionStorage.recarrega || 0) < 60000) return; sessionStorage.recarrega = Date.now(); } catch { return; }
+    location.reload();
+  };
+  navigator.serviceWorker.controller?.postMessage('hi-ha-nova');
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 }
 </script>
 </body>
