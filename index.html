@@ -231,7 +231,10 @@ article.paper{border-radius:var(--r);padding:clamp(24px,6vw,64px);display:grid;g
 .colors .any{background:conic-gradient(#ff5d5d,#ffd84d,#58d68d,#4db8ff,#a57bff,#ff6fb5,#ff5d5d)}
 .pin{width:100%;max-width:220px;min-height:62px;border:0;border-radius:18px;background:var(--card2);text-align:center;font-size:30px;letter-spacing:.4em;padding:8px 0 8px .4em}
 #lock{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}
-#lock>form{display:grid;gap:18px;justify-items:center;text-align:center;max-width:380px}
+#lock>form,#lock>div{display:grid;gap:18px;justify-items:center;text-align:center}#lock>form{max-width:380px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;width:min(520px,calc(100vw - 48px))}
+.people button{border:0;background:var(--card);border-radius:24px;padding:20px 10px;display:grid;gap:12px;justify-items:center;font-weight:600;overflow-wrap:anywhere}
+.people span{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:700}
 .locked #top,.locked main{visibility:hidden}
 
 /* Diàlegs i avisos */
@@ -272,7 +275,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent);flex:none
 {
 'use strict';
 /* ───────── CONTINGUT ───────── */
-const TOTAL = 30, KEY = 'operacio16.v1';
+const TOTAL = 30, KEY = 'operacio16.v1', LIST = 'operacio16.perfils';
 // inv: respondre "Sí" vol dir que l'aspecte ha costat. na: opció per quan la situació no s'ha donat.
 const GROUPS = [
   {id:'control', name:'Control emocional', qs:[
@@ -366,19 +369,26 @@ const cleanState = s => {
   o.backup = Number.isInteger(s.backup) ? s.backup : 0;
   return o;
 };
+const keyOf = id => KEY + (id && '.' + id), key = () => keyOf(P);
 const warn = m => { $('#warn').textContent = m; $('#warn').hidden = !m; };
 const load = () => {
   let raw = null;
-  try { raw = localStorage.getItem(KEY); return cleanState(raw ? JSON.parse(raw) : null); }
+  try { raw = localStorage.getItem(key()); return cleanState(raw ? JSON.parse(raw) : null); }
   catch (err) {
-    if (raw) { try { localStorage.setItem(KEY + '.malmes', raw); } catch {} warn('No he pogut llegir les dades guardades. Si tens una còpia de seguretat, recupera-la des dels Ajustos.'); }
+    if (raw) { try { localStorage.setItem(key() + '.malmes', raw); } catch {} warn('No he pogut llegir les dades guardades. Si tens una còpia de seguretat, recupera-la des dels Ajustos.'); }
     else warn('Aquest navegador no deixa guardar dades. Comprova que no estiguis en navegació privada.');
     return cleanState(null);
   }
 };
+// Perfils: el primer diari es desa a KEY, tal com sempre; els altres, a KEY.<id>
+const profiles = () => { try { const l = JSON.parse(localStorage.getItem(LIST)); if (Array.isArray(l)) { const ok = [...new Set(l.filter(x => typeof x === 'string' && /^[a-z0-9]{0,12}$/.test(x)))]; if (ok.length) return ok; } } catch {} return ['']; };
+const setProfiles = l => { try { localStorage.setItem(LIST, JSON.stringify(l)); return true; } catch { warn('No s’han pogut guardar els perfils.'); return false; } };
+const peek = id => { try { return cleanState(JSON.parse(localStorage.getItem(keyOf(id)))); } catch { return cleanState(null); } };
+const session = v => { try { if (v === undefined) return sessionStorage.getItem('perfil'); sessionStorage.setItem('perfil', v); } catch { return null; } };
+let P = profiles().includes(session()) ? session() : profiles()[0];
 let S = load();
 const save = () => {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); warn(''); return true; }
+  try { localStorage.setItem(key(), JSON.stringify(S)); warn(''); return true; }
   catch { warn('No s’han pogut guardar els canvis. Comprova que no estiguis en navegació privada i que quedi espai.'); return false; }
 };
 
@@ -682,13 +692,14 @@ const settings = () => {
   dlg.onclose = null;
   dlg.innerHTML = `<div><div class="row"><h2>Ajustos</h2><button class="icon" data-act="close" aria-label="Tanca">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
   <section><h3><label for="name">El meu nom</label></h3><input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}" placeholder="Com vols que et digui?"></section>
+  <section><h3>Persones</h3><p class="dim">${many() ? 'En aquest dispositiu hi ha ' + profiles().length + ' diaris separats.' : 'Si algú més fa servir aquest dispositiu, pot tenir el seu propi diari.'}</p><div class="btns">${many() ? '<button class="btn" data-act="switch">Canvia de persona</button>' : ''}<button class="btn" data-act="addperson">Afegeix una persona</button></div></section>
   <section><h3>Color de fons</h3><div class="opts">${BGS.map(([v, t]) => radio('bg', v, t, S.bg, 1)).join('')}</div></section>
   <section><h3>El meu color</h3><div class="colors">${COLORS.map(([v, t]) => `<label title="${t}"><input type="radio" name="color" value="${v}" aria-label="${t}"${S.color === v ? ' checked' : ''}><span style="background:${v || 'linear-gradient(135deg,#fff,#a9aab3)'}"></span></label>`).join('')}<label title="Qualsevol color"><input type="color" id="anycolor" aria-label="Tria qualsevol color" value="${S.color || '#4db8ff'}"><span class="any"></span></label></div><p class="dim small">L’última rodona et deixa triar qualsevol color. L’informe es queda en blanc i negre perquè s’imprimeixi bé.</p></section>
   <section><h3>Codi per entrar</h3><p class="dim">${S.pin ? 'L’app demana el teu codi en obrir-la.' : 'Quatre xifres perquè ningú obri el teu diari si agafa l’iPad.'}</p><div class="btns"><button class="btn" data-act="pin">${S.pin ? 'Canvia el codi' : 'Posa un codi'}</button>${S.pin ? '<button class="btn line" data-act="nopin">Treu el codi</button>' : ''}</div></section>
   ${S.start ? '<section><h3>Premis</h3><div><button class="btn" data-act="prizes">Canvia els premis</button></div></section>' : ''}
   ${S.start ? `<section><h3><label for="newstart">El meu dia 1</label></h3><input type="date" id="newstart" value="${S.start}"><button class="btn" data-act="setstart">Canvia la data</button></section>` : ''}
   <section><h3>Còpia de seguretat</h3><p class="dim">Les dades només són en aquest dispositiu. Desa una còpia de tant en tant a Fitxers o a iCloud Drive.</p><div class="btns">${S.start ? '<button class="btn main" data-act="backup">Fes una còpia</button>' : ''}<button class="btn" data-act="import">Recupera una còpia</button></div></section>
-  ${S.start ? '<section><h3>Tornar a començar</h3><p class="dim">Esborra tots els dies escrits. No es pot desfer.</p><div><button class="btn line" data-act="reset">Esborra-ho tot</button></div></section>' : ''}</div>`;
+  ${S.start || many() ? '<section><h3>Esborrar el meu diari</h3><p class="dim">Esborra tots els meus dies escrits. Els diaris de les altres persones no es toquen. No es pot desfer.</p><div><button class="btn line" data-act="reset">Esborra-ho tot</button></div></section>' : ''}</div>`;
   if (!dlg.open) dlg.showModal();
 };
 // A l'iPad s'obre el menú de compartir; a l'ordinador es descarrega. Retorna false si l'usuari cancel·la.
@@ -704,21 +715,39 @@ const deliver = async (name, type, text) => {
 const hash = async (pin, salt) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + pin)))].map(x => x.toString(16).padStart(2, '0')).join('');
 const lockEl = $('#lock'), isLocked = () => !lockEl.hidden;
 const unlock = () => { lockEl.hidden = true; lockEl.innerHTML = ''; document.body.classList.remove('locked'); };
+const many = () => profiles().length > 1;
+const personName = (id, i) => peek(id).name || `Diari ${i + 1}`;
+const cover = html => { flush(); if (dlg.open) dlg.close(); document.activeElement?.blur(); document.body.classList.add('locked'); lockEl.hidden = false; lockEl.innerHTML = html; };
+const enter = id => {
+  if (id !== P) { clearTimeout(ft); dirty = false; P = id; S = load(); history.replaceState(null, '', '#inici'); render(); }
+  session(id); unlock(); lock();
+};
+const choose = () => cover(`<div><h2>Qui ets?</h2><div class="people">${profiles().map((id, i) => { const x = peek(id), n = personName(id, i), c = x.color || '#d9dae0';
+  return `<button data-act="enter" data-id="${id}"><span style="background:${c};color:${contrast(c, '#000000') >= contrast(c, '#ffffff') ? '#000' : '#fff'}" aria-hidden="true">${esc([...n][0].toUpperCase())}</span>${esc(n)}</button>`; }).join('')}</div><button class="link" data-act="addperson">Afegeix una persona</button></div>`);
+const addPerson = () => {
+  cover(`<form><h2>Una persona nova</h2><p class="dim">Tindrà el seu diari, el seu premi, els seus colors i el seu codi. Els altres diaris no es toquen.</p><div class="field" style="width:100%;text-align:left"><label for="newname">Com es diu?</label><input type="text" id="newname" maxlength="20" autocomplete="off" required></div><div class="btns"><button class="btn main">Crea el seu diari</button><button type="button" class="btn" id="noperson">Cancel·la</button></div></form>`);
+  $('#newname').focus(); $('#noperson').onclick = () => many() ? choose() : unlock();
+  $('#lock form').onsubmit = e => {
+    e.preventDefault(); const name = $('#newname').value.trim().slice(0, 20); if (!name) return toast('Escriu un nom');
+    const id = (Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 12);
+    try { localStorage.setItem(keyOf(id), JSON.stringify({...cleanState(null), name})); } catch { return toast('No s’ha pogut crear el diari'); }
+    if (setProfiles([...profiles(), id])) enter(id);
+  };
+};
 const lock = () => {
   if (!S.pin || isLocked()) return;
-  flush(); if (dlg.open) dlg.close(); document.activeElement?.blur();
-  document.body.classList.add('locked'); lockEl.hidden = false;
-  lockEl.innerHTML = `<form><h2>${S.name ? 'Hola, ' + esc(S.name) : 'El meu diari'}</h2><label for="pin" class="dim">Escriu el teu codi</label><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p id="pinmsg" class="small" role="alert" style="min-height:21px"></p><button type="button" class="link" id="forgot">He oblidat el codi</button></form>`;
+  cover(`<form><h2>${S.name ? 'Hola, ' + esc(S.name) : 'El meu diari'}</h2><label for="pin" class="dim">Escriu el teu codi</label><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p id="pinmsg" class="small" role="alert" style="min-height:21px"></p><button type="button" class="link" id="forgot">He oblidat el codi</button>${many() ? '<button type="button" class="link" data-act="switch">No soc jo</button>' : ''}</form>`);
   const pin = $('#pin');
   $('#lock form').onsubmit = e => e.preventDefault();
   pin.oninput = async () => {
     pin.value = pin.value.replace(/\D/g, ''); if (pin.value.length < 4) return;
     if (await hash(pin.value, S.pin.salt) === S.pin.hash) unlock(); else { pin.value = ''; $('#pinmsg').textContent = 'Aquest codi no és correcte. Torna-ho a provar.'; }
   };
-  $('#forgot').onclick = () => { $('#pinmsg').innerHTML = `${S.pin.hint ? `La teva pista: «${esc(S.pin.hint)}». ` : ''}També pots entrar recuperant una còpia de seguretat: <button type="button" class="link" data-act="import">tria la còpia</button>`; };
+  $('#forgot').onclick = () => { $('#pinmsg').innerHTML = `${S.pin.hint ? `La teva pista: «${esc(S.pin.hint)}». ` : ''}També pots entrar amb una còpia de seguretat d’aquest diari: <button type="button" class="link" data-act="import">tria la còpia</button>`; };
   pin.focus();
 };
 const ACT = {
+  enter: b => enter(b.dataset.id), switch: choose, addperson: addPerson,
   pin: () => {
     dlg.onclose = null;
     dlg.innerHTML = `<div><div class="row"><h2>${S.pin ? 'Canvia el codi' : 'Posa un codi'}</h2><button class="icon" data-act="close" aria-label="Tanca">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
@@ -758,7 +787,7 @@ const ACT = {
   import: () => $('#file').click(),
   backup: async () => {
     flush(); const n = done().length;
-    if (await deliver(`operacio-copia-${today()}.json`, 'application/json', JSON.stringify({...S, backup:n, pin:null}, null, 2))) { S.backup = n; save(); dlg.close(); if (!$('#day')) render(true); toast('Còpia preparada'); }
+    if (await deliver(`operacio-copia-${S.name ? S.name.normalize('NFD').replace(/[^a-z0-9]+/gi, '').toLowerCase() + '-' : ''}${today()}.json`, 'application/json', JSON.stringify({...S, backup:n, pin:null}, null, 2))) { S.backup = n; save(); dlg.close(); if (!$('#day')) render(true); toast('Còpia preparada'); }
   },
   setstart: () => {
     const v = $('#newstart').value, max = Math.max(0, ...Object.keys(S.entries), ...Object.keys(S.drafts));
@@ -766,7 +795,10 @@ const ACT = {
     if (max && shift(v, max - 1) > today()) return toast(`No pot ser tan tard: ja has escrit el dia ${max}`);
     S.start = v; save(); dlg.close(); render(); toast('Data canviada');
   },
-  reset: async () => { if (await ask('Vols esborrar-ho tot?', `Perdràs ${plural(done().length, 'dia escrit', 'dies escrits')} per sempre. Si no n’estàs segur, fes primer una còpia de seguretat.`, 'Sí, esborra-ho tot')) { clearTimeout(ft); dirty = false; S = cleanState(null); save(); go('inici'); toast('Tot esborrat'); } },
+  reset: async () => { if (await ask('Vols esborrar-ho tot?', `Perdràs ${plural(done().length, 'dia escrit', 'dies escrits')} per sempre. Si no n’estàs segur, fes primer una còpia de seguretat.`, 'Sí, esborra-ho tot')) { clearTimeout(ft); dirty = false;
+    if (many()) { const gone = P; if (!setProfiles(profiles().filter(x => x !== gone))) return; P = profiles()[0]; S = load(); try { localStorage.removeItem(keyOf(gone)); sessionStorage.removeItem('perfil'); } catch {} history.replaceState(null, '', '#inici'); render(); choose(); }
+    else { S = cleanState(null); save(); go('inici'); }
+    toast('Diari esborrat'); } },
   discard: b => { clearTimeout(ft); dirty = false; delete S.drafts[b.dataset.n]; save(); go('dia-' + b.dataset.n); },
   print: () => { document.activeElement?.blur(); print(); },
   share: async () => {
@@ -820,21 +852,26 @@ app.addEventListener('submit', e => {
 $('#file').onchange = async e => {
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
   let s; try { const o = JSON.parse(await file.text()); s = cleanState(o); if (o.v !== 1 || !s.start) throw 0; } catch { return toast('Aquest fitxer no és una còpia vàlida'); }
+  if (isLocked()) {
+    const mine = Object.keys(S.entries), same = s.start === S.start && (!mine.length || mine.some(n => S.entries[n].created && S.entries[n].created === s.entries[n]?.created));
+    if (!same) return toast('Aquesta còpia no és d’aquest diari');
+    S.pin = null; save(); unlock(); return toast('Codi tret. Ja pots entrar');
+  }
   const n = Object.keys(s.entries).length;
   if (S.start && !await ask('Vols recuperar aquesta còpia?', `Conté ${plural(n, 'dia escrit', 'dies escrits')} i substituirà els ${done().length} que tens ara.`, 'Recupera-la')) return;
-  clearTimeout(ft); dirty = false; s.pin = isLocked() ? null : S.pin; S = s; save(); unlock(); if (dlg.open) dlg.close(); go('inici'); toast('Còpia recuperada');
+  clearTimeout(ft); dirty = false; s.pin = S.pin; S = s; save(); if (dlg.open) dlg.close(); go('inici'); toast('Còpia recuperada');
 };
 addEventListener('hashchange', () => { flush(); render(); });
 addEventListener('pagehide', flush);
 let away = 0;
-document.addEventListener('visibilitychange', () => { if (document.hidden) { flush(); away = Date.now(); } else if (away && Date.now() - away > 60000) lock(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { flush(); away = Date.now(); } else if (away && Date.now() - away > 60000 && !isLocked()) many() ? choose() : lock(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && today() !== lastDay) { lastDay = today(); if (!$('#day')) render(true); } });
-addEventListener('storage', e => { if (e.key === KEY) { clearTimeout(ft); dirty = false; S = load(); render(true); } });
-render(); lock();
+addEventListener('storage', e => { if (e.key === key()) { clearTimeout(ft); dirty = false; S = load(); render(true); } });
+render(); if (many() && session() === null) choose(); else lock();
 if (location.protocol !== 'file:' && navigator.serviceWorker) {
   // Versió nova baixada: es recarrega sola, excepte si s'està escrivint o hi ha un diàleg obert
   navigator.serviceWorker.onmessage = e => {
-    if (e.data !== 'versio-nova' || $('#day') || $('#startform') || dlg.open || $('#pin')?.value) return;
+    if (e.data !== 'versio-nova' || $('#day') || $('#startform') || dlg.open || $('#pin')?.value || $('#newname')) return;
     // Com a molt una vegada per minut, per si el servidor alterna un moment entre la versió vella i la nova
     try { if (Date.now() - (sessionStorage.recarrega || 0) < 60000) return; sessionStorage.recarrega = Date.now(); } catch { return; }
     location.reload();
