@@ -15,11 +15,16 @@
 <link rel="icon" href="icona.png">
 <style>
 :root{
+  color-scheme:dark;
   --bg:#000;--card:#141416;--card2:#1f1f22;--line:#303034;--ink:#f5f5f7;--dim:#a1a1a8;--faint:#6e6e76;
   --silver:#c9cad0;--accent:#fff;--on:#000;--r:24px;
   --metal:linear-gradient(135deg,#fff,#b9bac2 55%,#e9e9ee);
   --hatch:repeating-linear-gradient(135deg,#5b5b63 0 3px,#2a2a2e 3px 7px);
+  --glass:rgba(0,0,0,.78);--pop:#1a1a1d;--float:rgba(44,44,48,.94);
 }
+[data-bg=grafit]{--bg:#1a1a1c;--card:#27272a;--card2:#343438;--line:#434348;--glass:rgba(26,26,28,.82);--pop:#2b2b2f;--float:rgba(66,66,72,.95);--dim:#b3b3ba}
+[data-bg=nit]{--bg:#070d1c;--card:#111a30;--card2:#1c2744;--line:#2b3859;--glass:rgba(7,13,28,.82);--pop:#142039;--float:rgba(42,56,92,.95);--dim:#a4adc4}
+[data-bg=clar]{--bg:#f0f0f4;--card:#fff;--card2:#ebebf0;--line:#d6d6dc;--ink:#111113;--dim:#55555d;--faint:#85858d;--silver:#55555d;--glass:rgba(240,240,244,.86);--pop:#fff;--float:rgba(255,255,255,.96);color-scheme:light}
 .paper{
   --card:#fff;--card2:#f1f1f4;--line:#d9d9de;--ink:#111113;--dim:#55555d;--faint:#85858d;
   --silver:#55555d;--accent:#111113;--on:#fff;--metal:linear-gradient(135deg,#111113,#3a3a40);
@@ -27,7 +32,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:#000;color-scheme:dark;-webkit-text-size-adjust:100%;scroll-padding:90px 0 140px}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding:90px 0 140px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
 h1,h2,h3{letter-spacing:-.022em;line-height:1.12;text-wrap:balance}
@@ -37,7 +42,7 @@ h3{font-size:18px;font-weight:600}
 svg{display:block}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .paper :focus-visible{outline-color:#111}
 #app{outline:0} /* rep el focus en canviar de pantalla, però no és un control */
 .dim{color:var(--dim)}.small{font-size:14px;line-height:1.45}
@@ -46,13 +51,15 @@ button{cursor:pointer;touch-action:manipulation}
 /* Navegació */
 #top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));}
 /* El desenfocament va en un pseudoelement: posat a la capçalera, ancoraria aquí la barra inferior del mòbil. */
-#top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.78);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border-bottom:1px solid #1d1d20}
+#top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border-bottom:1px solid var(--line)}
+/* L'iPad pinta l'hora en blanc: amb el fons clar cal una franja fosca a sota. */
+[data-bg=clar] #top::after{content:"";position:absolute;inset:0 0 auto;height:env(safe-area-inset-top);background:#111113}
 #top>div{max-width:1120px;margin:auto;min-height:58px;display:flex;align-items:center;gap:16px;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;color:inherit;text-decoration:none;white-space:nowrap;min-height:44px}
 .icon{width:44px;height:44px;border:0;border-radius:50%;background:var(--card2);display:grid;place-items:center;flex:none}
-nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:rgba(18,18,20,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:1px solid #29292d}
-nav a{flex:1;display:grid;justify-items:center;gap:3px;padding:6px 0;min-height:50px;font-size:11px;font-weight:500;color:#92929a;text-decoration:none;border-radius:14px;transition:color .2s,background .2s}
-nav a[aria-current]{color:#fff}
+nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:1px solid var(--line)}
+nav a{flex:1;display:grid;justify-items:center;gap:3px;padding:6px 0;min-height:50px;font-size:11px;font-weight:500;color:var(--dim);text-decoration:none;border-radius:14px;transition:color .2s,background .2s}
+nav a[aria-current]{color:var(--ink)}
 @media(min-width:820px){
   nav{position:static;background:none;border:0;padding:0;gap:2px;-webkit-backdrop-filter:none;backdrop-filter:none}
   nav a{flex:none;padding:0 15px;min-height:44px;font-size:15px;align-content:center;border-radius:22px}
@@ -124,9 +131,9 @@ a.day:active{transform:scale(.94)}
 .day.lock{opacity:.5}
 .day.ok{background:#4c4d54;color:#fff;box-shadow:none}
 .day.hard{background:var(--hatch);color:#fff;box-shadow:none;text-shadow:0 0 5px #000,0 0 5px #000}
-.day.good{background:var(--metal);color:#000;box-shadow:none}
-.day.now{outline:2px solid #fff;outline-offset:3px}
-.day.late{box-shadow:inset 0 0 0 1.5px #74747c;color:#fff}
+.day.good{background:var(--metal);color:var(--on);box-shadow:none}
+.day.now{outline:2px solid var(--ink);outline-offset:3px}
+.day.late{box-shadow:inset 0 0 0 1.5px #74747c;color:var(--ink)}
 @media(min-width:760px){.month .day{aspect-ratio:1.25}}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--dim)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
@@ -147,14 +154,14 @@ a.day:active{transform:scale(.94)}
 .opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .opts span{flex:1;display:grid;place-items:center;text-align:center;min-height:48px;padding:8px 10px;border-radius:15px;background:var(--card2);font-weight:550;font-size:16px;line-height:1.2;transition:background .18s,color .18s}
 .opts input:checked+span{background:var(--accent);color:var(--on)}
-.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
 .rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(min-width:620px){.rate{grid-template-columns:repeat(10,minmax(0,1fr))}.q.half{grid-template-columns:minmax(0,1fr) 330px;align-items:center;column-gap:24px}.q.half legend{margin:0}.q.half{display:flow-root}.q.half legend{width:calc(100% - 354px);min-height:48px;display:flex;align-items:center}.q.half .opts{clear:none;float:right;width:330px}}
-.missing legend{color:#fff}.missing legend::after{content:"Falta respondre";font-size:13px;font-weight:600;color:#000;background:var(--silver);border-radius:9px;padding:2px 9px;margin-left:10px;white-space:nowrap}
+.missing legend{color:var(--ink)}.missing legend::after{content:"Falta respondre";font-size:13px;font-weight:600;color:var(--card);background:var(--silver);border-radius:9px;padding:2px 9px;margin-left:10px;white-space:nowrap}
 textarea{display:block;width:100%;min-height:104px;resize:vertical;border:1px solid transparent;border-radius:16px;background:var(--card2);padding:14px 16px;line-height:1.45;outline-offset:0}
 textarea::placeholder{color:#8a8a92}
 .field{display:grid;gap:9px}.field label{font-weight:550}
-.savebar{position:sticky;z-index:10;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;justify-content:space-between;background:rgba(44,44,48,.94);border-radius:32px;padding:8px 8px 8px 22px;box-shadow:0 14px 40px #000a}
+.savebar{position:sticky;z-index:10;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;justify-content:space-between;background:var(--float);border-radius:32px;padding:8px 8px 8px 22px;box-shadow:0 14px 40px #000a}
 @media(min-width:820px){.savebar{bottom:20px}}
 .savebar p{font-size:15px;line-height:1.25}
 .ans{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
@@ -184,7 +191,7 @@ h1{overflow-wrap:anywhere}
 /* Gràfiques */
 .chart{position:relative}.chart svg{width:100%;height:auto;overflow:visible}
 .chart text{fill:var(--dim);font-size:13px}
-.tip{position:absolute;pointer-events:none;background:#f5f5f7;color:#000;border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
 .seg{display:flex;gap:2px;height:36px}.seg i{border-radius:5px;background:var(--card2)}
 .seg i.y{background:var(--accent)}.seg i.m{background:#83848c}.seg i.n{background:var(--hatch)}
 .sw.y{background:var(--accent);box-shadow:none}.sw.m{background:#83848c;box-shadow:none}.sw.n{background:var(--hatch);box-shadow:none}
@@ -214,15 +221,28 @@ article.paper{border-radius:var(--r);padding:clamp(24px,6vw,64px);display:grid;g
 .paper .figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .pday{display:grid;gap:6px;background:var(--card2);border-radius:16px;padding:16px;break-inside:avoid}
 
+/* Ajustos i codi */
+.colors{display:flex;flex-wrap:wrap;gap:10px}
+.colors label{position:relative;width:46px;height:46px}
+.colors input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.colors span{display:block;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px #8886}
+.colors input:checked+span{box-shadow:0 0 0 3px var(--pop),0 0 0 6px var(--ink)}
+.colors input:focus-visible+span{outline:3px solid var(--ink);outline-offset:8px}
+.colors .any{background:conic-gradient(#ff5d5d,#ffd84d,#58d68d,#4db8ff,#a57bff,#ff6fb5,#ff5d5d)}
+.pin{width:100%;max-width:220px;min-height:62px;border:0;border-radius:18px;background:var(--card2);text-align:center;font-size:30px;letter-spacing:.4em;padding:8px 0 8px .4em}
+#lock{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}
+#lock>form{display:grid;gap:18px;justify-items:center;text-align:center;max-width:380px}
+.locked #top,.locked main{visibility:hidden}
+
 /* Diàlegs i avisos */
-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 60px);overflow:auto;border:0;border-radius:28px;background:#1a1a1d;color:var(--ink);padding:26px}
+dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 60px);overflow:auto;border:0;border-radius:28px;background:var(--pop);color:var(--ink);padding:26px}
 dialog::backdrop{background:#000b}
 dialog>div{display:grid;gap:20px}
 dialog section{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px}
-input[type=date]{-webkit-appearance:none;appearance:none;width:100%;min-height:50px;border:0;border-radius:15px;background:var(--card2);padding:10px 16px;color-scheme:dark;text-align:left}
-input[type=checkbox]{width:24px;height:24px;accent-color:#fff;flex:none;margin:0}
+input[type=date]{-webkit-appearance:none;appearance:none;width:100%;min-height:50px;border:0;border-radius:15px;background:var(--card2);padding:10px 16px;text-align:left}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent);flex:none;margin:0}
 .check{display:flex;gap:12px;align-items:center;min-height:44px}
-#toast{position:fixed;z-index:50;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#f5f5f7;color:#000;border-radius:22px;padding:12px 20px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:calc(100vw - 40px);text-align:center}
+#toast{position:fixed;z-index:50;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border-radius:22px;padding:12px 20px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:calc(100vw - 40px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #warn{background:#f5f5f7;color:#000;padding:12px 20px;text-align:center;font-weight:600}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
@@ -238,11 +258,12 @@ input[type=checkbox]{width:24px;height:24px;accent-color:#fff;flex:none;margin:0
 <body>
 <div id="warn" role="alert" hidden></div>
 <header id="top"><div>
-  <a class="brand" href="#inici" aria-label="Operació, inici"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0b0d" stroke="#d5d6dc" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 15.4 2.8 12 2.8 8.7a4.9 4.9 0 0 1 9.2-2.4 4.9 4.9 0 0 1 9.2 2.4c0 3.3-2.2 6.7-9.2 11.8z"/></svg>Operació</a>
+  <a class="brand" href="#inici" aria-label="Operació, inici"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 15.4 2.8 12 2.8 8.7a4.9 4.9 0 0 1 9.2-2.4 4.9 4.9 0 0 1 9.2 2.4c0 3.3-2.2 6.7-9.2 11.8z"/></svg>Operació</a>
   <nav aria-label="Seccions" id="nav"></nav>
-  <button class="icon" id="gear" aria-label="Configuració i còpia de seguretat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  <button class="icon" id="gear" aria-label="Ajustos i còpia de seguretat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
 </div></header>
 <main id="app" tabindex="-1"></main>
+<div id="lock" hidden></div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
 <input type="file" id="file" accept=".json,application/json" hidden aria-label="Còpia de seguretat">
@@ -302,6 +323,9 @@ const QUOTES = [
 const PRIZE = 'iPhone 16 Pro Max', MARKS = [7, 14, 21];
 const BIG = [PRIZE, 'Consola', 'Bicicleta', 'Auriculars', 'Viatge'], SMALL = ['Triar el sopar', 'Nit de pel·lícula', 'Una sortida en família', 'Convidar un amic a casa', 'Triar la música del cotxe'];
 
+const BGS = [['negre','Negre'],['grafit','Gris grafit'],['nit','Blau nit'],['clar','Clar']];
+const COLORS = [['','Platejat'],['#4db8ff','Blau'],['#58d68d','Verd'],['#a78bfa','Lila'],['#ff7eb6','Rosa'],['#ff9f45','Taronja'],['#ff6b6b','Vermell'],['#ffd84d','Groc']];
+
 /* ───────── DADES ───────── */
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -324,7 +348,7 @@ const cleanEntry = e => {
 };
 const missing = e => [...QS.filter(q => (q.id !== 'q2' || e.q.q1 === 's') && !e.q[q.id]).map(q => q.id), ...(e.rating ? [] : ['rating']), ...(e.kind ? [] : ['kind'])];
 const cleanState = s => {
-  const o = {v:1, start:null, entries:{}, drafts:{}, finalNote:'', texts:true, backup:0, long:false, prize:PRIZE, marks:{}, given:{}};
+  const o = {v:1, start:null, entries:{}, drafts:{}, finalNote:'', texts:true, backup:0, long:false, prize:PRIZE, marks:{}, given:{}, name:'', bg:'negre', color:'', pin:null};
   if (!s || typeof s !== 'object') return o;
   if (isDate(s.start)) o.start = s.start;
   for (let n = 1; n <= TOTAL; n++) {
@@ -334,6 +358,10 @@ const cleanState = s => {
   if (typeof s.finalNote === 'string') o.finalNote = s.finalNote;
   o.texts = s.texts !== false; o.long = s.long === true;
   if (typeof s.prize === 'string' && s.prize.trim()) o.prize = s.prize.trim().slice(0, 40);
+  if (typeof s.name === 'string') o.name = s.name.trim().slice(0, 20);
+  if (BGS.some(b => b[0] === s.bg)) o.bg = s.bg;
+  if (/^#[0-9a-f]{6}$/i.test(s.color)) o.color = s.color.toLowerCase();
+  if (typeof s.pin?.hash === 'string' && typeof s.pin.salt === 'string') o.pin = {hash:s.pin.hash, salt:s.pin.salt, hint:String(s.pin.hint ?? '').slice(0, 60)};
   for (const m of MARKS) { if (typeof s.marks?.[m] === 'string' && s.marks[m].trim()) o.marks[m] = s.marks[m].trim().slice(0, 80); if (s.given?.[m] === true) o.given[m] = true; }
   o.backup = Number.isInteger(s.backup) ? s.backup : 0;
   return o;
@@ -343,7 +371,7 @@ const load = () => {
   let raw = null;
   try { raw = localStorage.getItem(KEY); return cleanState(raw ? JSON.parse(raw) : null); }
   catch (err) {
-    if (raw) { try { localStorage.setItem(KEY + '.malmes', raw); } catch {} warn('No he pogut llegir les dades guardades. Si tens una còpia de seguretat, recupera-la des de la configuració.'); }
+    if (raw) { try { localStorage.setItem(KEY + '.malmes', raw); } catch {} warn('No he pogut llegir les dades guardades. Si tens una còpia de seguretat, recupera-la des dels Ajustos.'); }
     else warn('Aquest navegador no deixa guardar dades. Comprova que no estiguis en navegació privada.');
     return cleanState(null);
   }
@@ -352,6 +380,23 @@ let S = load();
 const save = () => {
   try { localStorage.setItem(KEY, JSON.stringify(S)); warn(''); return true; }
   catch { warn('No s’han pogut guardar els canvis. Comprova que no estiguis en navegació privada i que quedi espai.'); return false; }
+};
+
+/* ───────── APARENÇA ───────── */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), hex = a => '#' + a.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, k) => hex(rgb(a).map((x, i) => x + (rgb(b)[i] - x) * k));
+const lum = h => rgb(h).map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((t, x, i) => t + x * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+const paint = () => {
+  const root = document.documentElement, light = S.bg === 'clar', card = {negre:'#141416', grafit:'#27272a', nit:'#111a30', clar:'#ffffff'}[S.bg];
+  root.dataset.bg = S.bg;
+  let c = S.color || (light ? '#2c2c31' : '#ffffff');
+  // Si el color triat no es veuria sobre el fons, s'aclareix o s'enfosqueix el just
+  for (let i = 0; i < 20 && contrast(c, card) < 3; i++) c = mix(c, light ? '#000000' : '#ffffff', .12);
+  const on = contrast(c, '#000000') >= contrast(c, '#ffffff') ? '#000000' : '#ffffff', edge = on === '#000000' ? '#ffffff' : '#000000';
+  root.style.setProperty('--accent', c); root.style.setProperty('--on', on);
+  root.style.setProperty('--metal', !S.color && !light ? 'linear-gradient(135deg,#fff,#b9bac2 55%,#e9e9ee)' : `linear-gradient(135deg,${mix(c, edge, .22)},${c} 55%,${mix(c, edge, .14)})`);
+  $('meta[name=theme-color]').content = light ? '#111113' : getComputedStyle(root).getPropertyValue('--bg').trim();
 };
 
 /* ───────── CÀLCULS: tot surt de les respostes ───────── */
@@ -464,7 +509,7 @@ const vHome = () => {
   const cta = pre ? '' : post || (now === TOTAL && e) ? `<a class="btn main" href="#informe">Obre el meu informe</a>`
     : e ? `<a class="btn main" href="#dia-${now}">Rellegeix el dia d’avui</a>` : `<a class="btn main" href="#dia-${now}">${S.drafts[now] ? 'Continua el dia d’avui' : 'Escriu el dia d’avui'}</a>`;
   const status = pre ? `Comences ${longDate(1)}. ${plural(1 - now, 'dia', 'dies')} per preparar-te.` : post ? 'Els 30 dies ja han passat. Ara toca mirar el camí i parlar-ne.' : e ? 'El dia d’avui ja està registrat.' : 'Encara no has escrit el dia d’avui.';
-  return `<section class="hero"><div><h1 id="title">${title()}</h1><p class="sub">30 dies per demostrar-me de què soc capaç.</p><p>${status}</p><div class="btns">${cta}</div></div>
+  return `<section class="hero"><div><h1 id="title">${title()}</h1><p class="sub">30 dies per demostrar-me de què soc capaç.</p><p>${S.name ? `Hola, ${esc(S.name)}. ` : ''}${status}</p><div class="btns">${cta}</div></div>
    ${phone(pre ? 'Comença aviat' : post ? 'Repte acabat' : fmt(today(), {weekday:'long', day:'numeric', month:'long'}), pre ? '0' : Math.min(now, TOTAL), pre ? 'encara no he començat' : 'dies dels 30', `<b>${plural(n, 'dia registrat', 'dies registrats')}</b>${bar(n / TOTAL, '')}`)}</section>
   <div class="stack">
   <section class="card" style="gap:12px"><p class="dim">${pre || post ? 'Una frase per a tu' : 'La frase del dia ' + now}</p><p class="quote">${quote}</p></section>
@@ -584,7 +629,7 @@ const reportHTML = () => {
     enough ? (g >= .05 ? `En conjunt, les meves respostes són més favorables al final (${pc(gb)}) que al principi (${pc(ga)}).` : g <= -.05 ? `En conjunt, les meves respostes són menys favorables al final (${pc(gb)}) que al principi (${pc(ga)}). L’últim tram m’ha costat més, i val la pena parlar de per què.` : `En conjunt, les meves respostes s’han mantingut semblants: ${pc(ga)} al principi i ${pc(gb)} al final.`) : 'No hi ha prou dies escrits al principi i al final per parlar d’evolució.',
     a.n ? `M’he enfadat ${plural(a.n, 'dia', 'dies')} i en ${a.y} he aconseguit controlar la reacció${a.m ? `; en ${a.m} més, a mitges` : ''}.` : 'No he registrat cap enfadament.',
     enough && up.length ? `On més he avançat és en això: ${names(up.slice(0, 3))}.` : '', low.length ? `El que encara he de treballar més és això: ${names(low.slice(0, 3))}.` : ''].filter(Boolean).join(' ');
-  return `<article class="paper" id="paper"><header class="stack"><h1>${fin ? 'El meu informe de 30 dies' : 'El meu informe, fins avui'}</h1><p class="dim">Operació ${esc(S.prize)}. Del ${fmt(dateOf(1), {day:'numeric', month:'long'})} al ${fmt(fin ? dateOf(TOTAL) : today(), {day:'numeric', month:'long', year:'numeric'})}.${fin ? '' : ' És provisional: encara queden dies.'}</p>
+  return `<article class="paper" id="paper"><header class="stack"><h1>${fin ? 'El meu informe de 30 dies' : 'El meu informe, fins avui'}</h1><p class="dim">${S.name ? esc(S.name) + '. ' : ''}Operació ${esc(S.prize)}. Del ${fmt(dateOf(1), {day:'numeric', month:'long'})} al ${fmt(fin ? dateOf(TOTAL) : today(), {day:'numeric', month:'long', year:'numeric'})}.${fin ? '' : ' És provisional: encara queden dies.'}</p>
    <dl class="figs">${[['Dies escrits', d.length + '/30'],['Valoració mitjana', dec(mean(d.map(e => e.rating)))],['Enfadaments controlats', a.n ? `${a.y} de ${a.n}` : 'Cap'],['Dies especialment bons', d.filter(e => e.kind === 'good').length],['Dies difícils', marked.length]].map(([t, v]) => `<div><dt>${t}</dt><dd class="num">${v}</dd></div>`).join('')}</dl></header>
   <section class="two"><div><h2>Com vaig començar</h2>${side(p.a, ra, aa, quote(p.a, 'dema') || quote(p.a, 'fallat'))}</div><div><h2>${fin ? 'Com he acabat' : 'Com estic ara'}</h2>${side(p.b, rb, ab, quote([...p.b].reverse(), 'orgull') || quote([...p.b].reverse(), 'be'))}</div></section>
   <section><h2>Les meves valoracions, dia a dia</h2><div class="chart" id="ratings"></div></section>
@@ -616,7 +661,7 @@ const render = (keep) => {
     view = S.entries[n] && m?.[1] !== 'edita' ? vRead(n) : n > now && !S.entries[n] ? vLocked(n) : vForm(n);
   } else if (h === 'calendari') view = vCalendar(); else if (h === 'estadistiques') view = vStats(); else if (h === 'informe') view = vReport();
   else { view = vHome(); tab = 'inici'; }
-  app.innerHTML = view; document.title = `Operació ${S.prize} 🖤`; $('#nav').hidden = !S.start;
+  paint(); app.innerHTML = view; document.title = `Operació ${S.prize} 🖤`; $('#nav').hidden = !S.start;
   document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const r = $('#ratings'); if (r) drawRatings(r, !!r.closest('.paper'));
   const df = $('#day');
@@ -635,7 +680,11 @@ const ask = (title, text, yes) => new Promise(res => {
 });
 const settings = () => {
   dlg.onclose = null;
-  dlg.innerHTML = `<div><div class="row"><h2>Configuració</h2><button class="icon" data-act="close" aria-label="Tanca">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+  dlg.innerHTML = `<div><div class="row"><h2>Ajustos</h2><button class="icon" data-act="close" aria-label="Tanca">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+  <section><h3><label for="name">El meu nom</label></h3><input type="text" id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}" placeholder="Com vols que et digui?"></section>
+  <section><h3>Color de fons</h3><div class="opts">${BGS.map(([v, t]) => radio('bg', v, t, S.bg, 1)).join('')}</div></section>
+  <section><h3>El meu color</h3><div class="colors">${COLORS.map(([v, t]) => `<label title="${t}"><input type="radio" name="color" value="${v}" aria-label="${t}"${S.color === v ? ' checked' : ''}><span style="background:${v || 'linear-gradient(135deg,#fff,#a9aab3)'}"></span></label>`).join('')}<label title="Qualsevol color"><input type="color" id="anycolor" aria-label="Tria qualsevol color" value="${S.color || '#4db8ff'}"><span class="any"></span></label></div><p class="dim small">L’última rodona et deixa triar qualsevol color. L’informe es queda en blanc i negre perquè s’imprimeixi bé.</p></section>
+  <section><h3>Codi per entrar</h3><p class="dim">${S.pin ? 'L’app demana el teu codi en obrir-la.' : 'Quatre xifres perquè ningú obri el teu diari si agafa l’iPad.'}</p><div class="btns"><button class="btn" data-act="pin">${S.pin ? 'Canvia el codi' : 'Posa un codi'}</button>${S.pin ? '<button class="btn line" data-act="nopin">Treu el codi</button>' : ''}</div></section>
   ${S.start ? '<section><h3>Premis</h3><div><button class="btn" data-act="prizes">Canvia els premis</button></div></section>' : ''}
   ${S.start ? `<section><h3><label for="newstart">El meu dia 1</label></h3><input type="date" id="newstart" value="${S.start}"><button class="btn" data-act="setstart">Canvia la data</button></section>` : ''}
   <section><h3>Còpia de seguretat</h3><p class="dim">Les dades només són en aquest dispositiu. Desa una còpia de tant en tant a Fitxers o a iCloud Drive.</p><div class="btns">${S.start ? '<button class="btn main" data-act="backup">Fes una còpia</button>' : ''}<button class="btn" data-act="import">Recupera una còpia</button></div></section>
@@ -650,7 +699,45 @@ const deliver = async (name, type, text) => {
   }
   const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); return true;
 };
+/* ───────── CODI ───────── */
+// És un pany senzill contra curiosos: les dades del dispositiu no queden xifrades.
+const hash = async (pin, salt) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + pin)))].map(x => x.toString(16).padStart(2, '0')).join('');
+const lockEl = $('#lock'), isLocked = () => !lockEl.hidden;
+const unlock = () => { lockEl.hidden = true; lockEl.innerHTML = ''; document.body.classList.remove('locked'); };
+const lock = () => {
+  if (!S.pin || isLocked()) return;
+  flush(); if (dlg.open) dlg.close(); document.activeElement?.blur();
+  document.body.classList.add('locked'); lockEl.hidden = false;
+  lockEl.innerHTML = `<form><h2>${S.name ? 'Hola, ' + esc(S.name) : 'El meu diari'}</h2><label for="pin" class="dim">Escriu el teu codi</label><input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p id="pinmsg" class="small" role="alert" style="min-height:21px"></p><button type="button" class="link" id="forgot">He oblidat el codi</button></form>`;
+  const pin = $('#pin');
+  $('#lock form').onsubmit = e => e.preventDefault();
+  pin.oninput = async () => {
+    pin.value = pin.value.replace(/\D/g, ''); if (pin.value.length < 4) return;
+    if (await hash(pin.value, S.pin.salt) === S.pin.hash) unlock(); else { pin.value = ''; $('#pinmsg').textContent = 'Aquest codi no és correcte. Torna-ho a provar.'; }
+  };
+  $('#forgot').onclick = () => { $('#pinmsg').innerHTML = `${S.pin.hint ? `La teva pista: «${esc(S.pin.hint)}». ` : ''}També pots entrar recuperant una còpia de seguretat: <button type="button" class="link" data-act="import">tria la còpia</button>`; };
+  pin.focus();
+};
 const ACT = {
+  pin: () => {
+    dlg.onclose = null;
+    dlg.innerHTML = `<div><div class="row"><h2>${S.pin ? 'Canvia el codi' : 'Posa un codi'}</h2><button class="icon" data-act="close" aria-label="Tanca">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+     <div class="field"><label for="pin1">Quatre xifres</label><input class="pin" id="pin1" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+     <div class="field"><label for="pin2">Repeteix-les</label><input class="pin" id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+     <div class="field"><label for="hint">Una pista per si me n’oblido</label><input type="text" id="hint" maxlength="60" autocomplete="off" placeholder="Que només entenguis tu"></div>
+     <p class="dim small">Si oblides el codi i no tens cap còpia de seguretat, no podràs entrar al diari. Fes-ne una abans.</p><p id="pinerr" role="alert"></p>
+     <button class="btn main" data-act="savepin">Desa el codi</button></div>`;
+    if (!dlg.open) dlg.showModal();
+  },
+  savepin: async () => {
+    const a = $('#pin1').value, b = $('#pin2').value, hint = $('#hint').value.trim();
+    if (!/^\d{4}$/.test(a)) return $('#pinerr').textContent = 'El codi ha de tenir quatre xifres.';
+    if (a !== b) return $('#pinerr').textContent = 'Els dos codis no són iguals.';
+    if (hint.includes(a)) return $('#pinerr').textContent = 'La pista no pot contenir el codi.';
+    const salt = Date.now().toString(36) + Math.random().toString(36).slice(2);
+    S.pin = {hash:await hash(a, salt), salt, hint}; if (save()) { settings(); toast('Codi desat'); }
+  },
+  nopin: () => { S.pin = null; save(); settings(); toast('Codi tret'); },
   next, back: () => show(step - 1, true),
   mode: () => { dirty = true; flush(); S.long = !S.long; save(); render(); },
   big: b => { $('#prize').value = b.textContent; if ($('#startform')) $('#title').innerHTML = title(b.textContent); },
@@ -671,7 +758,7 @@ const ACT = {
   import: () => $('#file').click(),
   backup: async () => {
     flush(); const n = done().length;
-    if (await deliver(`operacio-copia-${today()}.json`, 'application/json', JSON.stringify({...S, backup:n}, null, 2))) { S.backup = n; save(); dlg.close(); if (!$('#day')) render(true); toast('Còpia preparada'); }
+    if (await deliver(`operacio-copia-${today()}.json`, 'application/json', JSON.stringify({...S, backup:n, pin:null}, null, 2))) { S.backup = n; save(); dlg.close(); if (!$('#day')) render(true); toast('Còpia preparada'); }
   },
   setstart: () => {
     const v = $('#newstart').value, max = Math.max(0, ...Object.keys(S.entries), ...Object.keys(S.drafts));
@@ -690,6 +777,14 @@ const ACT = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](b); });
 $('#gear').onclick = settings;
+dlg.addEventListener('input', e => {
+  const {name, id, value} = e.target;
+  if (name === 'bg') S.bg = value; else if (name === 'color') S.color = value;
+  else if (id === 'anycolor') { S.color = value; dlg.querySelectorAll('[name=color]').forEach(x => x.checked = x.value === value); }
+  else if (id === 'name') S.name = value.trim().slice(0, 20); else return;
+  save(); paint();
+});
+dlg.addEventListener('change', e => { if (e.target.id === 'name' && !$('#day')) render(true); });
 
 // Desat automàtic de l'esborrany mentre s'escriu
 let ft, dirty = false;
@@ -727,13 +822,15 @@ $('#file').onchange = async e => {
   let s; try { const o = JSON.parse(await file.text()); s = cleanState(o); if (o.v !== 1 || !s.start) throw 0; } catch { return toast('Aquest fitxer no és una còpia vàlida'); }
   const n = Object.keys(s.entries).length;
   if (S.start && !await ask('Vols recuperar aquesta còpia?', `Conté ${plural(n, 'dia escrit', 'dies escrits')} i substituirà els ${done().length} que tens ara.`, 'Recupera-la')) return;
-  clearTimeout(ft); dirty = false; S = s; save(); if (dlg.open) dlg.close(); go('inici'); toast('Còpia recuperada');
+  clearTimeout(ft); dirty = false; s.pin = isLocked() ? null : S.pin; S = s; save(); unlock(); if (dlg.open) dlg.close(); go('inici'); toast('Còpia recuperada');
 };
 addEventListener('hashchange', () => { flush(); render(); });
 addEventListener('pagehide', flush);
-document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else if (today() !== lastDay) { lastDay = today(); if (!$('#day')) render(true); } });
+let away = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { flush(); away = Date.now(); } else if (away && Date.now() - away > 60000) lock(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && today() !== lastDay) { lastDay = today(); if (!$('#day')) render(true); } });
 addEventListener('storage', e => { if (e.key === KEY) { clearTimeout(ft); dirty = false; S = load(); render(true); } });
-render();
+render(); lock();
 if (location.protocol !== 'file:') navigator.serviceWorker?.register('sw.js').catch(() => {});
 }
 </script>
